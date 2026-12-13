@@ -11,18 +11,52 @@
   /* ---------------- Looks ---------------- */
   const N = [0.5, 0.5, 0.5];
   const LOOKS = [
-    { id: 'original', e: '⚪', name: 'Original', p: { exp: 1, con: 1, sat: 1, temp: 0, tint: 0, fade: 0, split: 0, bw: 0, sh: N, hi: N } },
-    { id: 'blockbuster', e: '🌊', name: 'Blockbuster', p: { exp: 1.02, con: 1.14, sat: 1.06, temp: 0.08, tint: 0, fade: 0.03, split: 0.6, bw: 0, sh: [0.22, 0.5, 0.62], hi: [0.78, 0.56, 0.38] } },
-    { id: 'alley', e: '🐈‍⬛', name: 'Alley', p: { exp: 0.9, con: 1.2, sat: 0.85, temp: 0.12, tint: -0.1, fade: -0.04, split: 0.75, bw: 0, sh: [0.2, 0.5, 0.5], hi: [0.86, 0.6, 0.3], gamma: 1.35, vig: 0.3 } },
-    { id: 'neon', e: '🌃', name: 'Neon Night', p: { exp: 0.92, con: 1.18, sat: 1.15, temp: -0.3, tint: 0.2, fade: -0.03, split: 0.7, bw: 0, sh: [0.3, 0.34, 0.72], hi: [0.86, 0.45, 0.72], gamma: 1.3, vig: 0.25 } },
-    { id: 'kodak', e: '🎞️', name: 'Kodak 2383', p: { exp: 1.0, con: 1.08, sat: 0.92, temp: 0.35, tint: 0.1, fade: 0.06, split: 0.35, bw: 0, sh: [0.44, 0.46, 0.6], hi: [0.7, 0.56, 0.42] } },
-    { id: 'golden', e: '🌅', name: 'Golden Hour', p: { exp: 1.04, con: 1.05, sat: 1.12, temp: 0.7, tint: 0.15, fade: 0.04, split: 0.35, bw: 0, sh: [0.56, 0.44, 0.46], hi: [0.82, 0.6, 0.34] } },
-    { id: 'noir', e: '🖤', name: 'Noir', p: { exp: 1.0, con: 1.38, sat: 0, temp: 0, tint: 0, fade: 0.03, split: 0, bw: 1, sh: N, hi: N } },
-    { id: 'midnight', e: '🌙', name: 'Midnight', p: { exp: 0.95, con: 1.15, sat: 0.8, temp: -0.6, tint: -0.05, fade: 0.05, split: 0.4, bw: 0, sh: [0.3, 0.4, 0.66], hi: [0.55, 0.6, 0.7] } },
-    { id: 'eterna', e: '🍃', name: 'Eterna', p: { exp: 1.0, con: 0.92, sat: 0.76, temp: -0.05, tint: -0.2, fade: 0.08, split: 0.3, bw: 0, sh: [0.4, 0.56, 0.5], hi: [0.62, 0.6, 0.5] } },
-    { id: 'dreamy', e: '🌸', name: 'Dreamy', p: { exp: 1.06, con: 0.86, sat: 0.9, temp: 0.2, tint: 0.25, fade: 0.12, split: 0.3, bw: 0, sh: [0.55, 0.45, 0.6], hi: [0.7, 0.6, 0.62] } },
-    { id: 'desert', e: '🏜️', name: 'Dune', p: { exp: 1.02, con: 1.1, sat: 0.85, temp: 0.55, tint: 0.05, fade: 0.05, split: 0.45, bw: 0, sh: [0.5, 0.44, 0.38], hi: [0.78, 0.62, 0.42] } },
+    { id: 'original', name: 'Original', p: { exp: 1, con: 1, sat: 1, temp: 0, tint: 0, fade: 0, split: 0, bw: 0, sh: N, hi: N } },
+    { id: 'blockbuster', name: 'Blockbuster', p: { exp: 1.02, con: 1.14, sat: 1.06, temp: 0.08, tint: 0, fade: 0.03, split: 0.6, bw: 0, sh: [0.22, 0.5, 0.62], hi: [0.78, 0.56, 0.38] } },
+    { id: 'alley', name: 'Alley', p: { exp: 0.9, con: 1.2, sat: 0.85, temp: 0.12, tint: -0.1, fade: -0.04, split: 0.75, bw: 0, sh: [0.2, 0.5, 0.5], hi: [0.86, 0.6, 0.3], gamma: 1.35, vig: 0.3 } },
+    { id: 'neon', name: 'Neon Night', p: { exp: 0.92, con: 1.18, sat: 1.15, temp: -0.3, tint: 0.2, fade: -0.03, split: 0.7, bw: 0, sh: [0.3, 0.34, 0.72], hi: [0.86, 0.45, 0.72], gamma: 1.3, vig: 0.25 } },
+    { id: 'kodak', name: 'Kodak 2383', p: { exp: 1.0, con: 1.08, sat: 0.92, temp: 0.35, tint: 0.1, fade: 0.06, split: 0.35, bw: 0, sh: [0.44, 0.46, 0.6], hi: [0.7, 0.56, 0.42] } },
+    { id: 'golden', name: 'Golden Hour', p: { exp: 1.04, con: 1.05, sat: 1.12, temp: 0.7, tint: 0.15, fade: 0.04, split: 0.35, bw: 0, sh: [0.56, 0.44, 0.46], hi: [0.82, 0.6, 0.34] } },
+    { id: 'noir', name: 'Noir', p: { exp: 1.0, con: 1.38, sat: 0, temp: 0, tint: 0, fade: 0.03, split: 0, bw: 1, sh: N, hi: N } },
+    { id: 'midnight', name: 'Midnight', p: { exp: 0.95, con: 1.15, sat: 0.8, temp: -0.6, tint: -0.05, fade: 0.05, split: 0.4, bw: 0, sh: [0.3, 0.4, 0.66], hi: [0.55, 0.6, 0.7] } },
+    { id: 'eterna', name: 'Eterna', p: { exp: 1.0, con: 0.92, sat: 0.76, temp: -0.05, tint: -0.2, fade: 0.08, split: 0.3, bw: 0, sh: [0.4, 0.56, 0.5], hi: [0.62, 0.6, 0.5] } },
+    { id: 'dreamy', name: 'Dreamy', p: { exp: 1.06, con: 0.86, sat: 0.9, temp: 0.2, tint: 0.25, fade: 0.12, split: 0.3, bw: 0, sh: [0.55, 0.45, 0.6], hi: [0.7, 0.6, 0.62] } },
+    { id: 'desert', name: 'Dune', p: { exp: 1.02, con: 1.1, sat: 0.85, temp: 0.55, tint: 0.05, fade: 0.05, split: 0.45, bw: 0, sh: [0.5, 0.44, 0.38], hi: [0.78, 0.62, 0.42] } },
   ];
+
+
+  /* ---------------- Icons (SF Symbols-style line icons) ---------------- */
+  const SVG = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
+  const ICONS = {
+    bolt: SVG('<path d="M13.4 2.6 5.2 13.4h6.1l-1.1 8 8.4-11.1h-6.2l1-7.7z" fill="currentColor" stroke="none"/>'),
+    sliders: SVG('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>'),
+    flip: SVG('<path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M9 12.2a3.2 3.2 0 0 1 5.6-1.2M15 14.3a3.2 3.2 0 0 1-5.6 1.1"/><path d="M14.9 9.4v1.8h-1.8M9.1 17.1v-1.8h1.8"/>'),
+    fullscreen: SVG('<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>'),
+    photo: SVG('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 15.5-4.6-4.6L7 19"/>'),
+    sparkles: SVG('<path d="M10 3.5l1.6 4.6 4.6 1.6-4.6 1.6L10 16l-1.6-4.7-4.6-1.6 4.6-1.6z" fill="currentColor" stroke="none"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor" stroke="none"/>'),
+    filters: SVG('<circle cx="12" cy="8.6" r="5"/><circle cx="8.6" cy="14.6" r="5"/><circle cx="15.4" cy="14.6" r="5"/>'),
+    widescreen: SVG('<rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M2.5 8.5h19M2.5 15.5h19"/>'),
+    save: SVG('<path d="M12 3.5v11M8 10.5l4 4 4-4"/><path d="M8 7.5H6.5A2.5 2.5 0 0 0 4 10v8.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V10a2.5 2.5 0 0 0-2.5-2.5H16"/>'),
+    download: SVG('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M8.5 13l3.5 3.5 3.5-3.5"/>'),
+    iphone: SVG('<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 5h3"/>'),
+    camera: SVG('<path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13.2" r="3.4"/>'),
+    gauge: SVG('<path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.2" fill="currentColor"/>'),
+    video: SVG('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.6 6-3.4v9.6l-6-3.4z"/>'),
+    videoFill: SVG('<rect x="2.5" y="6" width="13" height="12" rx="3" fill="currentColor"/><path d="m15.5 10.6 6-3.4v9.6l-6-3.4z" fill="currentColor"/>'),
+    wand: SVG('<path d="m4 20 10.5-10.5"/><path d="m13 8 3 3"/><path d="M17 3.5v3M15.5 5h3M20 9v2M19 10h2"/>'),
+    check: SVG('<circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="m7.8 12.3 2.8 2.8 5.6-6" stroke="#000" stroke-width="2"/>'),
+    aperture: SVG('<circle cx="12" cy="12" r="9"/><path d="M14.3 3.3 9.6 11.4M20.6 9.6l-9.4.1M18.6 18l-4.6-8.1M9.7 20.7l4.7-8.1M3.4 14.4l9.4-.1M5.4 6l4.6 8.1"/>', 'stroke-width="1.5"'),
+  };
+  const icon = (n) => ICONS[n] || '';
+  document.querySelectorAll('[data-icon]').forEach((el) => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)));
+  // Swatch gradient for a look (highlight tint -> shadow tint)
+  function swatch(l) {
+    const p = l.p, to = (c, base, k) => c.map((v) => Math.round(Math.max(0, Math.min(255, base + (v - 0.5) * k)))).join(',');
+    if (p.bw) return 'linear-gradient(135deg,#e6e6e6,#2a2a2a)';
+    if (l.id === 'original') return 'linear-gradient(135deg,#f2f2f2,#8e8e93)';
+    const dark = Math.round(45 - ((p.gamma || 1) - 1) * 40);
+    return `linear-gradient(135deg,rgb(${to(p.hi, 128, 400)}),rgb(${to(p.sh, dark, 300)}))`;
+  }
 
   /* ---------------- Settings ---------------- */
   const DEFAULTS = {
@@ -256,7 +290,7 @@
       });
     } catch (e) {
       try { audioStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-      catch { toast('🎙️ Microphone blocked — recording without sound'); }
+      catch { toast('Microphone unavailable. Recording without sound.'); }
     }
   }
 
@@ -272,10 +306,10 @@
   }
   function lensName(label) {
     if (/ultra/i.test(label)) return '0.5× Ultra Wide';
-    if (/tele/i.test(label)) return '🔭 Telephoto';
-    if (/triple/i.test(label)) return '✨ Triple (Auto)';
-    if (/dual wide/i.test(label)) return '✨ Dual Wide';
-    if (/dual/i.test(label)) return '✨ Dual';
+    if (/tele/i.test(label)) return 'Telephoto';
+    if (/triple/i.test(label)) return 'Triple';
+    if (/dual wide/i.test(label)) return 'Dual Wide';
+    if (/dual/i.test(label)) return 'Dual';
     if (/back camera$|wide/i.test(label)) return '1× Wide';
     return label.replace(/camera/i, '').trim() || 'Camera';
   }
@@ -318,7 +352,7 @@
   }
 
   async function startRecording() {
-    if (!window.MediaRecorder) return toast('❌ Recording not supported in this browser');
+    if (!window.MediaRecorder) return toast('Recording isn’t supported in this browser.');
     await openMic();
     const native = isNativePipeline();
     const vTracks = native ? camStream.getVideoTracks() : canvas.captureStream(effFps()).getVideoTracks();
@@ -334,7 +368,7 @@
     recInfo = { w, h, fps: effFps(), native, mime: recorder.mimeType || mime, look: currentLook(), bitrate: opts.videoBitsPerSecond };
     recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
     recorder.onstop = onRecordingStop;
-    recorder.onerror = (e) => { toast('⚠️ Recorder error: ' + (e.error && e.error.message || 'unknown')); };
+    recorder.onerror = (e) => { toast('Recording error: ' + (e.error && e.error.message || 'unknown')); };
     if (!native) lockedSize = [canvas.width, canvas.height];
     const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
     isSafari ? recorder.start() : recorder.start(1000);
@@ -359,7 +393,7 @@
     const type = (recInfo.mime || (chunks[0] && chunks[0].type) || 'video/mp4').split(';')[0];
     const blob = new Blob(chunks, { type });
     chunks = [];
-    if (!blob.size) return toast('⚠️ Nothing was recorded');
+    if (!blob.size) return toast('Nothing was recorded.');
     const ext = /mp4/.test(type) ? 'mp4' : 'webm';
     addClip({
       kind: 'video', blob, type, ext, w: recInfo.w, h: recInfo.h, fps: recInfo.fps, dur: recInfo.dur,
@@ -388,7 +422,7 @@
     // Draw a fresh frame then grab the buffer in the same task (WebGL buffer is still valid)
     render();
     const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.95));
-    if (!blob) return toast('⚠️ Could not capture photo');
+    if (!blob) return toast('Couldn’t capture the photo.');
     addClip({ kind: 'photo', blob, type: 'image/jpeg', ext: 'jpg', w: canvas.width, h: canvas.height, look: currentLook(), thumb: await blobThumb(blob) });
   }
 
@@ -442,13 +476,13 @@
     clips.unshift(c);
     updateThumbButton(true);
     if (c.kind === 'video') openReview(c);
-    else toast(`📸 Photo captured · tap 🖼️ to save`);
+    else toast('Photo captured');
   }
 
   function updateThumbButton(pop) {
     const b = $('#btnGallery');
     const last = clips[0];
-    b.innerHTML = last && last.thumb ? `<img src="${last.thumb}" alt="">` : '<span>🖼️</span>';
+    b.innerHTML = last && last.thumb ? `<img src="${last.thumb}" alt="">` : icon('photo');
     if (pop) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   }
 
@@ -459,14 +493,14 @@
     wrap.innerHTML = c.kind === 'video'
       ? `<video src="${c.url}" controls playsinline autoplay loop></video>`
       : `<img src="${c.url}" alt="">`;
-    $('#reviewTitle').textContent = c.kind === 'video' ? '🎬 Clip' : '📸 Photo';
+    $('#reviewTitle').textContent = c.kind === 'video' ? 'Video' : 'Photo';
     const chips = [
       `${tierName(c.w, c.h)} · ${c.w}×${c.h}`,
       c.kind === 'video' ? `${c.fps} fps` : null,
       c.kind === 'video' ? fmtDur(c.dur) : null,
       c.kind === 'video' ? c.codec : 'JPEG',
-      `${c.look.e} ${c.look.name}`,
-      c.kind === 'video' ? (c.native ? '⚡ Native' : '🎨 Graded') : null,
+      `<i class="sw" style="background:${swatch(c.look)}"></i>${c.look.name}`,
+      c.kind === 'video' ? (c.native ? 'Native' : 'Graded') : null,
       fmtSize(c.blob.size),
     ].filter(Boolean);
     $('#reviewChips').innerHTML = chips.map((t) => `<span>${t}</span>`).join('');
@@ -479,7 +513,7 @@
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({ files: [file] });
-        c.saved = true; toast('✨ Done!');
+        c.saved = true; toast('Saved');
         return;
       } catch (e) {
         if (e.name === 'AbortError') return;
@@ -490,7 +524,7 @@
   function downloadClip(c) {
     const a = document.createElement('a');
     a.href = c.url; a.download = c.name; document.body.appendChild(a); a.click(); a.remove();
-    toast('⬇️ Downloading…');
+    toast('Downloading…');
   }
   function deleteClip(c) {
     const i = clips.indexOf(c); if (i >= 0) clips.splice(i, 1);
@@ -500,11 +534,11 @@
 
   function renderGallery() {
     const g = $('#galleryGrid');
-    if (!clips.length) { g.innerHTML = '<div class="gallery-empty">📭 No shots yet.<br>Go make something beautiful.</div>'; return; }
+    if (!clips.length) { g.innerHTML = `<div class="gallery-empty">${icon('photo')}<b>No Photos or Videos</b><span>Shots you take appear here.</span></div>`; return; }
     g.innerHTML = '';
     clips.forEach((c) => {
       const b = document.createElement('button');
-      b.innerHTML = `<img src="${c.thumb}" alt=""><span class="badge">${c.kind === 'video' ? '🎬 ' + fmtDur(c.dur) : '📸'}${c.saved ? ' ✅' : ''}</span>`;
+      b.innerHTML = `<img src="${c.thumb}" alt="">${c.kind === 'video' ? `<span class="badge">${icon('videoFill')}${fmtDur(c.dur)}</span>` : ''}${c.saved ? `<span class="saved">${icon('check')}</span>` : ''}`;
       b.onclick = () => { closeSheets(); setTimeout(() => openReview(c), 250); };
       g.appendChild(b);
     });
@@ -548,7 +582,7 @@
     LOOKS.forEach((l) => {
       const b = document.createElement('button');
       b.className = 'look glass' + (l.id === state.look ? ' on' : '');
-      b.innerHTML = `<span class="e">${l.e}</span>${l.name}`;
+      b.innerHTML = `<i class="sw" style="background:${swatch(l)}"></i>${l.name}`;
       b.onclick = () => {
         state.look = l.id; save();
         $$('.look').forEach((x) => x.classList.remove('on')); b.classList.add('on');
@@ -573,7 +607,7 @@
 
   async function reopen() {
     if (busy) return; busy = true;
-    try { await openCamera(); } catch (e) { toast('⚠️ ' + e.message); }
+    try { await openCamera(); } catch (e) { toast(e.message); }
     busy = false; buildSettings();
   }
 
@@ -581,10 +615,10 @@
     const w = camSettings.width || video.videoWidth, h = camSettings.height || video.videoHeight;
     if (!w) return;
     if (state.mode === 'photo') {
-      $('#specChip').innerHTML = `<b>${photoMP(w, h)}</b> · ${currentLook().e}`;
+      $('#specChip').innerHTML = `<b>${photoMP(w, h).replace(' MP', '')}</b> MP`;
     } else {
       const mime = pickMime(state.mic);
-      $('#specChip').innerHTML = `<b>${tierName(w, h)}</b> · ${effFps()} fps · ${codecLabel(mime)}${isNativePipeline() ? ' · ⚡' : ''}`;
+      $('#specChip').innerHTML = `<b>${tierName(w, h)}</b><i></i>${effFps()}<i></i>${codecLabel(mime)}`;
     }
   }
 
@@ -632,7 +666,7 @@
       if (e.touches.length === 2 && d0 && caps.zoom) {
         const z = z0 * dist(e.touches) / d0;
         clearTimeout(vf._t); vf._t = setTimeout(() => setZoom(z), 16);
-        toast(`🔍 ${z.toFixed(1)}×`, 700);
+        toast(`${z.toFixed(1)}×`, 700);
       }
     }, { passive: true });
     vf.addEventListener('touchend', () => (d0 = 0));
@@ -646,37 +680,37 @@
     const mime = pickMime(state.mic);
     const lensLabel = track ? (track.label || 'Camera') : '—';
     const lines = [
-      ['📱', `<b>${deviceLabel}</b>`],
-      ['📷', `${lensLabel}`],
-      ['🏆', `Hardware max: <b>${m.long >= 3800 ? '4K' : tierName(m.long, m.short || 0)}</b> (${m.long}px) · up to <b>${m.fps} fps</b>`],
+      ['iphone', `<b>${deviceLabel}</b>`],
+      ['camera', `${lensLabel}`],
+      ['gauge', `Hardware max: <b>${m.long >= 3800 ? '4K' : tierName(m.long, m.short || 0)}</b> (${m.long}px) · up to <b>${m.fps} fps</b>`],
       state.mode === 'video'
-        ? ['🎥', `Recording: <b>${w}×${h}</b> @ <b>${effFps()} fps</b>${state.fps === 'auto' ? ' (auto max)' : ''} · ${codecLabel(mime)} · ${(bitrateFor(w, h, effFps()) / 1e6).toFixed(0)} Mbps`]
-        : ['📸', `Photo: <b>${w}×${h}</b> · ${photoMP(w, h)} · JPEG 95%`],
-      ['⚙️', state.mode === 'video' ? (isNativePipeline() ? '<b>⚡ Native</b> — straight from the camera sensor' : '<b>🎨 Graded</b> — GPU film engine baked in') : '<b>🎨 GPU film engine</b> baked into the photo'],
+        ? ['video', `Recording: <b>${w}×${h}</b> @ <b>${effFps()} fps</b>${state.fps === 'auto' ? ' (auto max)' : ''} · ${codecLabel(mime)} · ${(bitrateFor(w, h, effFps()) / 1e6).toFixed(0)} Mbps`]
+        : ['camera', `Photo: <b>${w}×${h}</b> · ${photoMP(w, h)} · JPEG 95%`],
+      ['wand', state.mode === 'video' ? (isNativePipeline() ? '<b>Native</b> — straight from the camera' : '<b>Graded</b> — GPU film engine baked in') : '<b>GPU film engine</b> baked into the photo'],
     ];
-    $('#specCard').innerHTML = `<h3>✨ Auto-tuned for your device</h3>` +
-      lines.map(([k, t]) => `<div class="line"><span class="k">${k}</span><span class="t">${t}</span></div>`).join('');
+    $('#specCard').innerHTML = `<h3>${icon('sparkles')}Tuned for This Device</h3>` +
+      lines.map(([k, t]) => `<div class="line"><span class="k">${icon(k)}</span><span class="t">${t}</span></div>`).join('');
 
     // Resolution
     if (state.mode === 'video') {
       seg($('#segRes'), [
-        { v: 'auto', label: '✨ Auto Max' },
+        { v: 'auto', label: 'Automatic' },
         { v: '4k', label: '4K', disabled: m.long < 3840 },
         { v: '1080', label: '1080p', disabled: m.long < 1920 },
         { v: '720', label: '720p' },
       ], state.res, (v) => { state.res = v; save(); reopen(); });
     } else {
       seg($('#segRes'), [
-        { v: 'auto', label: `✨ Max ${m.photoLong ? photoMP(m.photoLong, m.photoShort) : ''}` },
+        { v: 'auto', label: `Max ${m.photoLong ? photoMP(m.photoLong, m.photoShort) : ''}`.trim() },
         { v: '1080', label: '2 MP' },
         { v: '720', label: '1 MP' },
       ], state.res === '4k' ? 'auto' : state.res, (v) => { state.res = v; save(); reopen(); });
     }
 
-    seg($('#segFps'), [{ v: 'auto', label: '✨ Auto Max' }, ...[24, 30, 60, 120].map((f) => ({ v: f, label: f === 24 ? '24 🎬' : String(f), disabled: f > m.fps }))], state.fps,
+    seg($('#segFps'), [{ v: 'auto', label: 'Automatic' }, ...[24, 30, 60, 120].map((f) => ({ v: f, label: String(f), disabled: f > m.fps }))], state.fps,
       (v) => { state.fps = v; save(); reopen(); });
 
-    seg($('#segBitrate'), [{ v: 'standard', label: 'Standard' }, { v: 'high', label: 'High' }, { v: 'max', label: '🔥 Max' }], state.bitrate,
+    seg($('#segBitrate'), [{ v: 'standard', label: 'Standard' }, { v: 'high', label: 'High' }, { v: 'max', label: 'Max' }], state.bitrate,
       (v) => { state.bitrate = v; save(); buildSettings(); });
 
     const cs = codecSupport();
@@ -689,7 +723,7 @@
     seg($('#segTimer'), [{ v: 0, label: 'Off' }, { v: 3, label: '3s' }, { v: 10, label: '10s' }], state.timer, (v) => { state.timer = v; save(); buildSettings(); });
 
     seg($('#segBars'), [
-      { v: 0, label: 'Off' }, { v: 1.85, label: '1.85' }, { v: 2.0, label: '2.00' }, { v: 2.39, label: '2.39 🎞️' }, { v: 2.76, label: '2.76' },
+      { v: 0, label: 'Off' }, { v: 1.85, label: '1.85' }, { v: 2.0, label: '2.00' }, { v: 2.39, label: '2.39' }, { v: 2.76, label: '2.76' },
     ], state.bars, (v) => { state.bars = v; save(); buildSettings(); updateChip(); });
 
     // Lenses (back camera only)
@@ -746,7 +780,7 @@
       return;
     }
     if (recording) stopRecording();
-    else { busy = true; try { await startRecording(); } catch (e) { toast('⚠️ ' + e.message); } busy = false; }
+    else { busy = true; try { await startRecording(); } catch (e) { toast(e.message); } busy = false; }
   };
   $('#btnFlip').onclick = flip;
   $('#btnSettings').onclick = () => { buildSettings(); openSheet('#sheetSettings'); };
@@ -757,7 +791,7 @@
   };
   $('#btnTorch').onclick = async () => {
     torchOn = !torchOn;
-    try { await track.applyConstraints({ advanced: [{ torch: torchOn }] }); } catch { torchOn = false; toast('🔦 Torch unavailable'); }
+    try { await track.applyConstraints({ advanced: [{ torch: torchOn }] }); } catch { torchOn = false; toast('Flash unavailable'); }
     $('#btnTorch').classList.toggle('on', torchOn);
   };
   $('#scrim').onclick = () => closeSheets();
@@ -765,7 +799,7 @@
   $$('#modes button').forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
   $('#btnSave').onclick = () => reviewing && saveClip(reviewing);
   $('#btnDownload').onclick = () => reviewing && downloadClip(reviewing);
-  $('#btnDelete').onclick = () => { if (reviewing) { deleteClip(reviewing); reviewing = null; closeSheets(); toast('🗑️ Deleted'); } };
+  $('#btnDelete').onclick = () => { if (reviewing) { deleteClip(reviewing); reviewing = null; closeSheets(); toast('Deleted'); } };
 
   $('#rangeGrain').oninput = (e) => { state.grain = +e.target.value; $('#grainVal').textContent = Math.round(state.grain * 100) + '%'; save(); updateChip(); };
   $('#rangeVig').oninput = (e) => { state.vignette = +e.target.value; $('#vigVal').textContent = Math.round(state.vignette * 100) + '%'; save(); updateChip(); };
@@ -808,14 +842,14 @@
   function preflight() {
     const err = $('#introErr');
     if (!window.isSecureContext) {
-      err.innerHTML = '🔒 Camera needs a secure (HTTPS) connection. Open this site through an <b>https://</b> link.';
+      err.innerHTML = 'The camera needs a secure (HTTPS) connection. Open this site through an <b>https://</b> link.';
       return false;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       const inApp = /Instagram|FBAN|FBAV|TikTok|Line\//i.test(navigator.userAgent);
       err.innerHTML = inApp
-        ? '🧭 This in-app browser blocks the camera. Tap ••• and choose <b>Open in Safari</b>.'
-        : '❌ This browser does not support camera access. Try Safari (iPhone) or Chrome (Android).';
+        ? 'This in-app browser blocks the camera. Tap ••• and choose <b>Open in Safari</b>.'
+        : 'This browser doesn’t support camera access. Try Safari (iPhone) or Chrome (Android).';
       return false;
     }
     return true;
@@ -831,21 +865,22 @@
       await openCamera();
       if (state.mode === 'video' && state.mic) await openMic();
       $('#intro').classList.add('hide');
-      setTimeout(() => toast(`✨ Tuned to ${tierName(camSettings.width || 0, camSettings.height || 0)} · ${deviceLabel}`), 500);
+      setTimeout(() => toast(`Tuned to ${tierName(camSettings.width || 0, camSettings.height || 0)} · ${deviceLabel}`), 500);
     } catch (e) {
       console.error(e);
       const msg = e.name === 'NotAllowedError'
-        ? '🚫 Camera permission denied. Enable it in Settings → Safari → Camera, then reload.'
-        : e.name === 'NotFoundError' ? '📷 No camera found on this device.' : '⚠️ ' + (e.message || e);
+        ? 'Camera access is off. Enable it in Settings → Safari → Camera, then reload.'
+        : e.name === 'NotFoundError' ? 'No camera was found on this device.' : (e.message || String(e));
       $('#introErr').innerHTML = msg;
       btn.disabled = false; btn.textContent = 'Try Again';
     }
   };
 
   if (isStandalone) $('#introHint').hidden = true;
-  else if (/iPhone|iPod/.test(navigator.userAgent)) $('#introHint').innerHTML = '📲 <b>Full screen, no address bar:</b> tap Share <b>⬆️</b> → <b>Add to Home Screen</b>, then open Shovara from its icon.';
-  else if (canFullscreen) $('#introHint').innerHTML = '⛶ Shovara goes full screen when the camera starts.';
+  else if (/iPhone|iPod/.test(navigator.userAgent)) $('#introHint').innerHTML = 'For full screen without the address bar, tap <b>Share</b>, then <b>Add to Home Screen</b>, and open Shovara from its icon.';
+  else if (canFullscreen) $('#introHint').innerHTML = 'Shovara opens full screen when the camera starts.';
   buildLooks();
+  updateThumbButton(false);
   setMode(state.mode);
   preflight();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

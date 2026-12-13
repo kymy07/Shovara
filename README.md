@@ -1,6 +1,6 @@
 # Shovara — Cinematic Camera
 
-A web camera for cinematic photos and video. Open it on a phone, tap Start Camera and shoot. Shovara reads the camera's capabilities, records at the best quality the browser allows, and saves straight to Photos.
+A web camera for cinematic photos and video. Open it on a phone, tap Continue and shoot. Shovara reads the camera's capabilities, records at the best quality the browser allows, and saves straight to Photos.
 
 [![Deploy to Vercel](https://github.com/kymy07/Shovara/actions/workflows/deploy-vercel.yml/badge.svg)](https://github.com/kymy07/Shovara/actions/workflows/deploy-vercel.yml)
 
@@ -10,24 +10,24 @@ Shovara is built with HTML, CSS and vanilla JavaScript, and uses WebGL for the f
 
 ## Design and interaction
 
-The interface follows the Apple Camera app: a full-bleed black viewfinder, frosted-glass controls (`backdrop-filter` blur and saturation), the system San Francisco font stack, the Camera app's yellow accent and emoji labels throughout.
+The interface follows the Apple Camera app: a full-bleed black viewfinder, frosted-glass controls (`backdrop-filter` blur and saturation), the system San Francisco font stack and iOS system colours. Icons are SF Symbols-style SVG line symbols drawn in `app.js`, and there are no emoji. Each look is shown as a colour swatch, and the welcome screen follows Apple's "What's New" layout, with tinted symbol rows and a blue Continue button.
 
 - **Auto-tuned to the device:** after permission is granted, Shovara reads the camera's capabilities through `getCapabilities()` (maximum width, height and frame rate) and opens the stream at the best tier available: 4K, 1080p or 720p. A spec card in Settings shows the detected device, lens, hardware maximum, active recording format and bitrate.
 - **Photo and Video modes:** a PHOTO / VIDEO switch above the shutter, as in the Camera app. Photos use the camera's largest frame (up to 12 MP on recent iPhones) and are saved as 95% JPEG. They have an optional 3 s or 10 s self-timer.
-- **Film looks:** eleven looks in a scrolling glass strip: ⚪ Original, 🌊 Blockbuster (teal and orange), 🐈‍⬛ Alley (dark backstreet: crushed shadows, teal-green shade, amber street-lamp highlights), 🌃 Neon Night (deep blue shadows and magenta neon), 🎞️ Kodak 2383, 🌅 Golden Hour, 🖤 Noir, 🌙 Midnight, 🍃 Eterna, 🌸 Dreamy and 🏜️ Dune. Each look is a set of exposure, contrast, saturation, white balance, faded or crushed blacks, midtone gamma, extra vignette and split-toning values, applied by a WebGL fragment shader.
+- **Film looks:** eleven looks in a scrolling glass strip: Original, Blockbuster (teal and orange), Alley (dark backstreet: crushed shadows, teal-green shade, amber street-lamp highlights), Neon Night (deep blue shadows and magenta neon), Kodak 2383, Golden Hour, Noir, Midnight, Eterna, Dreamy and Dune. Each look is a set of exposure, contrast, saturation, white balance, faded or crushed blacks, midtone gamma, extra vignette and split-toning values, applied by a WebGL fragment shader.
 - **Full screen:** the viewfinder fills the phone screen by default (the Full-screen viewfinder switch toggles fit and fill). Android Chrome and iPad enter full screen when the camera starts; on iPhone, Safari keeps its address bar unless Shovara is opened from the Home Screen, and the intro shows how.
 - **Cinema tools:** letterbox bars at 1.85, 2.00, 2.39 or 2.76:1 (applied when the frame is landscape, so portrait video stays full frame), adjustable film grain and vignette, and a rule-of-thirds grid. All of them are baked into the saved file.
 - **Two recording pipelines:**
-  - **🎨 Graded:** the GPU renders each camera frame with the look, and `canvas.captureStream()` feeds MediaRecorder.
-  - **⚡ Native:** with ⚪ Original selected and bars, grain and vignette off, the camera stream goes straight to MediaRecorder. This gives the highest quality.
+  - **Graded:** the GPU renders each camera frame with the look, and `canvas.captureStream()` feeds MediaRecorder.
+  - **Native:** with Original selected and bars, grain and vignette off, the camera stream goes straight to MediaRecorder. This gives the highest quality.
 
   The top chip shows the active pipeline.
-- **Codec and bitrate:** H.264 MP4 by default, for compatibility with Photos. HEVC is offered when the browser supports it, with WebM as a fallback elsewhere. The bitrate is calculated from resolution × frame rate. Standard, High and 🔥 Max presets are available; Max at 4K30 is about 55 Mbps.
-- **Best settings by default:** a phone needs no setup. Resolution, frame rate and bitrate all start on Auto Max: the highest resolution the camera exposes, the highest frame rate it reports (up to 120 fps where the browser offers it; Safari often stops at 60 even on phones whose Camera app shoots 4K120) and the 🔥 Max bitrate. Settings can still fix the frame rate at 24 🎬, 30, 60 or 120; options above the hardware maximum are disabled.
-- **Lenses and zoom:** on iPhones that list several back cameras (Ultra Wide, Wide, Telephoto, Dual or Triple), a lens picker appears in Settings. Zoom buttons and pinch-to-zoom appear when the camera supports the `zoom` constraint. A 🔦 torch button appears when the camera supports the `torch` constraint.
+- **Codec and bitrate:** H.264 MP4 by default, for compatibility with Photos. HEVC is offered when the browser supports it, with WebM as a fallback elsewhere. The bitrate is calculated from resolution × frame rate. Standard, High and Max presets are available; Max at 4K30 is about 55 Mbps.
+- **Best settings by default:** a phone needs no setup. Resolution, frame rate and bitrate all start on Automatic: the highest resolution the camera exposes, the highest frame rate it reports (up to 120 fps where the browser offers it; Safari often stops at 60 even on phones whose Camera app shoots 4K120) and the Max bitrate. Settings can still fix the frame rate at 24, 30, 60 or 120; options above the hardware maximum are disabled.
+- **Lenses and zoom:** on iPhones that list several back cameras (Ultra Wide, Wide, Telephoto, Dual or Triple), a lens picker appears in Settings. Zoom buttons and pinch-to-zoom appear when the camera supports the `zoom` constraint. A flash (torch) button appears when the camera supports the `torch` constraint.
 - **Clean audio:** the microphone opens with echo cancellation, noise suppression and auto-gain turned off, in stereo at 48 kHz where the device allows. Audio is recorded at 192 kbps.
 - **Save to Photos:** the review sheet uses the Web Share API with the file attached. On iPhone this opens the share sheet, where **Save Video** or **Save Image** puts the file in Photos. Where file sharing is unavailable, the file downloads instead.
-- **Session gallery:** the thumbnail button opens every shot taken in the tab, with a ✅ on saved items. Clips are kept in memory only, so save them before closing the tab.
+- **Library:** the thumbnail button opens every shot taken in the tab, with a checkmark on saved items. Clips are kept in memory only, so save them before closing the tab.
 - **While recording:** a Screen Wake Lock keeps the display on. The canvas size is fixed until recording stops, so rotating the phone does not change the output size. Recording stops cleanly if the tab is hidden, and the camera reopens when the tab returns.
 - **Installable:** a web manifest, an Apple touch icon and a network-first service worker. Add to Home Screen opens Shovara full screen, like a native app.
 
@@ -63,7 +63,7 @@ Open <http://localhost:8000/> on the computer. To test on a phone, use the deplo
 
 ## Editing
 
-**Looks:** each entry in the `LOOKS` array in `app.js` has an emoji, a name and the shader parameters:
+**Looks:** each entry in the `LOOKS` array in `app.js` has an id, a name and the shader parameters (the swatch colour is derived from them):
 
 | Key | Meaning |
 | --- | --- |

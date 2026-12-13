@@ -17,7 +17,7 @@
 <body>
 <div id="app">
 
-  <!-- ===== Viewfinder ===== -->
+  <!-- Viewfinder -->
   <div class="viewfinder" id="viewfinder">
     <video id="cam" playsinline muted autoplay></video>
     <canvas id="view"></canvas>
@@ -28,119 +28,122 @@
     </div>
   </div>
 
-  <!-- ===== Top bar ===== -->
+  <!-- Top bar -->
   <header class="topbar">
-    <button class="icon-btn glass" id="btnTorch" aria-label="Torch" hidden>🔦</button>
-    <div class="rec-pill glass" id="recPill"><span class="dot"></span><span id="timer">00:00:00</span></div>
-    <button class="icon-btn glass" id="btnFull" aria-label="Full screen" hidden>⛶</button>
+    <button class="icon-btn glass" id="btnTorch" aria-label="Flash" data-icon="bolt" hidden></button>
+    <button class="icon-btn glass" id="btnFull" aria-label="Full screen" data-icon="fullscreen" hidden></button>
+    <div class="rec-pill" id="recPill"><span class="dot"></span><span id="timer">00:00:00</span></div>
     <button class="spec-chip glass" id="specChip">—</button>
-    <button class="icon-btn glass" id="btnSettings" aria-label="Settings">⚙️</button>
+    <button class="icon-btn glass" id="btnSettings" aria-label="Settings" data-icon="sliders"></button>
   </header>
 
-  <!-- ===== Zoom ===== -->
+  <!-- Zoom -->
   <div class="zoom-row glass" id="zoomRow" hidden></div>
 
-  <!-- ===== Looks ===== -->
+  <!-- Looks -->
   <div class="looks" id="looks"></div>
 
-  <!-- ===== Mode switch ===== -->
+  <!-- Mode switch -->
   <div class="modes" id="modes">
     <button data-mode="photo">PHOTO</button>
     <button data-mode="video">VIDEO</button>
   </div>
 
-  <!-- ===== Controls ===== -->
+  <!-- Controls -->
   <footer class="controls">
-    <button class="thumb" id="btnGallery" aria-label="Gallery"><span>🖼️</span></button>
+    <button class="thumb" id="btnGallery" aria-label="Library"></button>
     <button class="shutter" id="shutter" aria-label="Shutter"><span></span></button>
-    <button class="icon-btn glass big" id="btnFlip" aria-label="Flip camera">🔄</button>
+    <button class="icon-btn glass big" id="btnFlip" aria-label="Switch camera" data-icon="flip"></button>
   </footer>
 
-  <!-- ===== Intro ===== -->
+  <!-- Intro -->
   <section class="intro" id="intro">
     <div class="intro-bg"></div>
     <div class="intro-card glass-strong">
-      <div class="intro-emoji">🎬</div>
-      <h1>Shovara</h1>
-      <p class="sub">Cinematic camera in your browser. Shoot film-grade photos &amp; video. Auto-tuned to your phone's camera.</p>
-      <div class="feature-grid">
-        <div>📱<span>Auto max quality</span></div>
-        <div>🎨<span>Film looks</span></div>
-        <div>🎞️<span>Cinema bars</span></div>
-        <div>📥<span>Save to Photos</span></div>
-      </div>
-      <button class="btn-primary" id="btnStart">Start Camera</button>
+      <div class="app-icon" data-icon="aperture"></div>
+      <h1>Welcome to Shovara</h1>
+      <p class="sub">A cinematic camera that runs in your browser.</p>
+      <ul class="features">
+        <li><span class="f-ic" style="color:var(--yellow)" data-icon="sparkles"></span><div><b>Automatic Best Quality</b><span>Reads your camera and records at the highest resolution and frame rate it offers.</span></div></li>
+        <li><span class="f-ic" style="color:var(--pink)" data-icon="filters"></span><div><b>Film Looks</b><span>Eleven cinematic grades, rendered live on the GPU.</span></div></li>
+        <li><span class="f-ic" style="color:var(--indigo)" data-icon="widescreen"></span><div><b>Cinema Bars and Grain</b><span>Widescreen framing, film grain and vignette, baked into every shot.</span></div></li>
+        <li><span class="f-ic" style="color:var(--green)" data-icon="save"></span><div><b>Save to Photos</b><span>Send photos and videos straight to your library.</span></div></li>
+      </ul>
+      <button class="btn-primary" id="btnStart">Continue</button>
       <p class="intro-err" id="introErr"></p>
-      <p class="hint" id="introHint">💡 Tip: Share → <b>Add to Home Screen</b> for full-screen app mode.</p>
+      <p class="hint" id="introHint"></p>
     </div>
   </section>
 
-  <!-- ===== Settings sheet ===== -->
+  <!-- Settings sheet -->
   <div class="scrim" id="scrim"></div>
   <section class="sheet glass-strong" id="sheetSettings">
     <div class="grabber"></div>
     <div class="sheet-head">
+      <span class="head-side"></span>
       <h2>Settings</h2>
       <button class="done" data-close>Done</button>
     </div>
     <div class="sheet-body">
       <div class="spec-card" id="specCard"></div>
 
-      <div class="group-title">🎥 Capture</div>
+      <div class="group-title">Capture</div>
       <div class="group">
         <div class="row col"><label>Resolution</label><div class="seg" id="segRes"></div></div>
-        <div class="row col" data-video-only><label>Frame rate</label><div class="seg" id="segFps"></div></div>
+        <div class="row col" data-video-only><label>Frame Rate</label><div class="seg" id="segFps"></div></div>
         <div class="row col" id="lensRowWrap" hidden><label>Lens</label><div class="seg" id="segLens"></div></div>
         <div class="row col" data-video-only><label>Bitrate</label><div class="seg" id="segBitrate"></div></div>
-        <div class="row col" data-video-only id="codecWrap"><label>Codec</label><div class="seg" id="segCodec"></div></div>
-        <div class="row col" data-photo-only><label>Self-timer</label><div class="seg" id="segTimer"></div></div>
+        <div class="row col" data-video-only id="codecWrap"><label>Format</label><div class="seg" id="segCodec"></div></div>
+        <div class="row col" data-photo-only><label>Timer</label><div class="seg" id="segTimer"></div></div>
       </div>
+      <p class="group-foot">Automatic picks the best your camera reports. Change these only if you need to.</p>
 
-      <div class="group-title">🎞️ Cinema</div>
+      <div class="group-title">Cinema</div>
       <div class="group">
-        <div class="row col"><label>Cinema bars</label><div class="seg" id="segBars"></div><p class="row-hint" id="barsHint" hidden>🔄 Bars apply in landscape. Rotate your phone for the widescreen look.</p></div>
-        <div class="row col"><label>Film grain <span class="val" id="grainVal"></span></label><input type="range" id="rangeGrain" min="0" max="1" step="0.05" /></div>
+        <div class="row col"><label>Cinema Bars</label><div class="seg" id="segBars"></div><p class="row-hint" id="barsHint" hidden>Bars apply in landscape. Turn your phone sideways for the widescreen frame.</p></div>
+        <div class="row col"><label>Film Grain <span class="val" id="grainVal"></span></label><input type="range" id="rangeGrain" min="0" max="1" step="0.05" /></div>
         <div class="row col"><label>Vignette <span class="val" id="vigVal"></span></label><input type="range" id="rangeVig" min="0" max="1" step="0.05" /></div>
       </div>
 
-      <div class="group-title">⚙️ General</div>
+      <div class="group-title">General</div>
       <div class="group">
-        <div class="row"><label>Full-screen viewfinder</label><label class="switch"><input type="checkbox" id="togFill" /><span></span></label></div>
+        <div class="row"><label>Full-Screen Viewfinder</label><label class="switch"><input type="checkbox" id="togFill" /><span></span></label></div>
         <div class="row"><label>Grid</label><label class="switch"><input type="checkbox" id="togGrid" /><span></span></label></div>
-        <div class="row" data-video-only><label>Microphone</label><label class="switch"><input type="checkbox" id="togMic" /><span></span></label></div>
-        <div class="row"><label>Mirror front camera</label><label class="switch"><input type="checkbox" id="togMirror" /><span></span></label></div>
+        <div class="row" data-video-only><label>Record Sound</label><label class="switch"><input type="checkbox" id="togMic" /><span></span></label></div>
+        <div class="row"><label>Mirror Front Camera</label><label class="switch"><input type="checkbox" id="togMirror" /><span></span></label></div>
       </div>
-      <p class="foot">💡 Pick <b>⚪ Original</b> with bars, grain &amp; vignette off to record straight from the camera (<b>Native</b> mode, highest quality). Otherwise the GPU bakes your look into the file (<b>Graded</b> mode).</p>
+      <p class="group-foot">Choose Original with bars, grain and vignette off to record straight from the camera (Native). Any look is rendered by the GPU and baked into the file (Graded).</p>
     </div>
   </section>
 
-  <!-- ===== Review sheet ===== -->
+  <!-- Review sheet -->
   <section class="sheet review glass-strong" id="sheetReview">
     <div class="grabber"></div>
     <div class="sheet-head">
       <button class="done ghost" data-close>Close</button>
-      <h2 id="reviewTitle">Clip</h2>
+      <h2 id="reviewTitle">Video</h2>
       <button class="done danger" id="btnDelete">Delete</button>
     </div>
     <div class="sheet-body">
       <div class="media-wrap" id="reviewMedia"></div>
       <div class="chips" id="reviewChips"></div>
-      <button class="btn-primary" id="btnSave">📥 Save to Photos</button>
-      <button class="btn-secondary" id="btnDownload">⬇️ Download file</button>
-      <p class="hint" id="saveHint">On iPhone: tap <b>Save to Photos</b>, then choose <b>Save Video / Save Image</b> in the share sheet.</p>
+      <button class="btn-primary with-icon" id="btnSave"><span data-icon="save"></span>Save to Photos</button>
+      <button class="btn-secondary with-icon" id="btnDownload"><span data-icon="download"></span>Download File</button>
+      <p class="hint" id="saveHint"></p>
     </div>
   </section>
 
-  <!-- ===== Gallery sheet ===== -->
+  <!-- Library sheet -->
   <section class="sheet glass-strong" id="sheetGallery">
     <div class="grabber"></div>
     <div class="sheet-head">
-      <h2>This Session</h2>
+      <span class="head-side"></span>
+      <h2>Library</h2>
       <button class="done" data-close>Done</button>
     </div>
     <div class="sheet-body">
       <div class="gallery-grid" id="galleryGrid"></div>
-      <p class="hint">⚠️ Clips stay in this tab only. Save the ones you want to Photos before closing.</p>
+      <p class="hint">Shots stay in this tab only. Save the ones you want to keep before closing.</p>
     </div>
   </section>
 
