@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shovara" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="icon" href="icon-512.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Shovara — Cinematic Camera</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== Viewfinder ===== -->
+  <div class="viewfinder" id="viewfinder">
+    <video id="cam" playsinline muted autoplay></video>
+    <canvas id="view"></canvas>
+    <div class="frame-box" id="frameBox">
+      <div class="grid" id="grid"><i></i><i></i><i></i><i></i></div>
+      <div class="flash" id="flash"></div>
+      <div class="countdown" id="countdown"></div>
+    </div>
+  </div>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <button class="icon-btn glass" id="btnTorch" aria-label="Torch" hidden>🔦</button>
+    <div class="rec-pill glass" id="recPill"><span class="dot"></span><span id="timer">00:00:00</span></div>
+    <button class="spec-chip glass" id="specChip">—</button>
+    <button class="icon-btn glass" id="btnSettings" aria-label="Settings">⚙️</button>
+  </header>
+
+  <!-- ===== Zoom ===== -->
+  <div class="zoom-row glass" id="zoomRow" hidden></div>
+
+  <!-- ===== Looks ===== -->
+  <div class="looks" id="looks"></div>
+
+  <!-- ===== Mode switch ===== -->
+  <div class="modes" id="modes">
+    <button data-mode="photo">PHOTO</button>
+    <button data-mode="video">VIDEO</button>
+  </div>
+
+  <!-- ===== Controls ===== -->
+  <footer class="controls">
+    <button class="thumb" id="btnGallery" aria-label="Gallery"><span>🖼️</span></button>
+    <button class="shutter" id="shutter" aria-label="Shutter"><span></span></button>
+    <button class="icon-btn glass big" id="btnFlip" aria-label="Flip camera">🔄</button>
+  </footer>
+
+  <!-- ===== Intro ===== -->
+  <section class="intro" id="intro">
+    <div class="intro-bg"></div>
+    <div class="intro-card glass-strong">
+      <div class="intro-emoji">🎬</div>
+      <h1>Shovara</h1>
+      <p class="sub">Cinematic camera in your browser. Shoot film-grade photos &amp; video. Auto-tuned to your phone's camera.</p>
+      <div class="feature-grid">
+        <div>📱<span>Auto max quality</span></div>
+        <div>🎨<span>Film looks</span></div>
+        <div>🎞️<span>Cinema bars</span></div>
+        <div>📥<span>Save to Photos</span></div>
+      </div>
+      <button class="btn-primary" id="btnStart">Start Camera</button>
+      <p class="intro-err" id="introErr"></p>
+      <p class="hint" id="introHint">💡 Tip: Share → <b>Add to Home Screen</b> for full-screen app mode.</p>
+    </div>
+  </section>
+
+  <!-- ===== Settings sheet ===== -->
+  <div class="scrim" id="scrim"></div>
+  <section class="sheet glass-strong" id="sheetSettings">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>Settings</h2>
+      <button class="done" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <div class="spec-card" id="specCard"></div>
+
+      <div class="group-title">🎥 Capture</div>
+      <div class="group">
+        <div class="row col"><label>Resolution</label><div class="seg" id="segRes"></div></div>
+        <div class="row col" data-video-only><label>Frame rate</label><div class="seg" id="segFps"></div></div>
+        <div class="row col" id="lensRowWrap" hidden><label>Lens</label><div class="seg" id="segLens"></div></div>
+        <div class="row col" data-video-only><label>Bitrate</label><div class="seg" id="segBitrate"></div></div>
+        <div class="row col" data-video-only id="codecWrap"><label>Codec</label><div class="seg" id="segCodec"></div></div>
+        <div class="row col" data-photo-only><label>Self-timer</label><div class="seg" id="segTimer"></div></div>
+      </div>
+
+      <div class="group-title">🎞️ Cinema</div>
+      <div class="group">
+        <div class="row col"><label>Cinema bars</label><div class="seg" id="segBars"></div></div>
+        <div class="row col"><label>Film grain <span class="val" id="grainVal"></span></label><input type="range" id="rangeGrain" min="0" max="1" step="0.05" /></div>
+        <div class="row col"><label>Vignette <span class="val" id="vigVal"></span></label><input type="range" id="rangeVig" min="0" max="1" step="0.05" /></div>
+      </div>
+
+      <div class="group-title">⚙️ General</div>
+      <div class="group">
+        <div class="row"><label>Grid</label><label class="switch"><input type="checkbox" id="togGrid" /><span></span></label></div>
+        <div class="row" data-video-only><label>Microphone</label><label class="switch"><input type="checkbox" id="togMic" /><span></span></label></div>
+        <div class="row"><label>Mirror front camera</label><label class="switch"><input type="checkbox" id="togMirror" /><span></span></label></div>
+      </div>
+      <p class="foot">💡 Pick <b>⚪ Original</b> with bars, grain &amp; vignette off to record straight from the camera (<b>Native</b> mode, highest quality). Otherwise the GPU bakes your look into the file (<b>Graded</b> mode).</p>
+    </div>
+  </section>
+
+  <!-- ===== Review sheet ===== -->
+  <section class="sheet review glass-strong" id="sheetReview">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <button class="done ghost" data-close>Close</button>
+      <h2 id="reviewTitle">Clip</h2>
+      <button class="done danger" id="btnDelete">Delete</button>
+    </div>
+    <div class="sheet-body">
+      <div class="media-wrap" id="reviewMedia"></div>
+      <div class="chips" id="reviewChips"></div>
+      <button class="btn-primary" id="btnSave">📥 Save to Photos</button>
+      <button class="btn-secondary" id="btnDownload">⬇️ Download file</button>
+      <p class="hint" id="saveHint">On iPhone: tap <b>Save to Photos</b>, then choose <b>Save Video / Save Image</b> in the share sheet.</p>
+    </div>
+  </section>
+
+  <!-- ===== Gallery sheet ===== -->
+  <section class="sheet glass-strong" id="sheetGallery">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>This Session</h2>
+      <button class="done" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <p class="hint">⚠️ Clips stay in this tab only. Save the ones you want to Photos before closing.</p>
+    </div>
+  </section>
+
+  <div class="toast glass-strong" id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
