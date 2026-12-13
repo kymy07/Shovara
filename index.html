@@ -32,6 +32,7 @@
   <header class="topbar">
     <button class="icon-btn glass" id="btnTorch" aria-label="Torch" hidden>🔦</button>
     <div class="rec-pill glass" id="recPill"><span class="dot"></span><span id="timer">00:00:00</span></div>
+    <button class="icon-btn glass" id="btnFull" aria-label="Full screen" hidden>⛶</button>
     <button class="spec-chip glass" id="specChip">—</button>
     <button class="icon-btn glass" id="btnSettings" aria-label="Settings">⚙️</button>
   </header>
@@ -97,13 +98,14 @@
 
       <div class="group-title">🎞️ Cinema</div>
       <div class="group">
-        <div class="row col"><label>Cinema bars</label><div class="seg" id="segBars"></div></div>
+        <div class="row col"><label>Cinema bars</label><div class="seg" id="segBars"></div><p class="row-hint" id="barsHint" hidden>🔄 Bars apply in landscape. Rotate your phone for the widescreen look.</p></div>
         <div class="row col"><label>Film grain <span class="val" id="grainVal"></span></label><input type="range" id="rangeGrain" min="0" max="1" step="0.05" /></div>
         <div class="row col"><label>Vignette <span class="val" id="vigVal"></span></label><input type="range" id="rangeVig" min="0" max="1" step="0.05" /></div>
       </div>
 
       <div class="group-title">⚙️ General</div>
       <div class="group">
+        <div class="row"><label>Full-screen viewfinder</label><label class="switch"><input type="checkbox" id="togFill" /><span></span></label></div>
         <div class="row"><label>Grid</label><label class="switch"><input type="checkbox" id="togGrid" /><span></span></label></div>
         <div class="row" data-video-only><label>Microphone</label><label class="switch"><input type="checkbox" id="togMic" /><span></span></label></div>
         <div class="row"><label>Mirror front camera</label><label class="switch"><input type="checkbox" id="togMirror" /><span></span></label></div>

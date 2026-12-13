@@ -18,7 +18,7 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
-  margin: 0; height: 100%; background: #000; color: var(--label);
+  margin: 0; height: 100%; height: 100dvh; background: #000; color: var(--label);
   font-family: var(--font); -webkit-font-smoothing: antialiased;
   overflow: hidden; overscroll-behavior: none; touch-action: manipulation;
   -webkit-user-select: none; user-select: none;
@@ -44,6 +44,8 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
 /* ===== Viewfinder ===== */
 .viewfinder { position: fixed; inset: 0; background: #000; }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+body.fill #view, body.fill #cam { object-fit: cover; }
+.row-hint { margin: 8px 2px 0; font-size: 12.5px; color: var(--label2); }
 #cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .frame-box { position: absolute; pointer-events: none; }
 .grid { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }

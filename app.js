@@ -13,6 +13,8 @@
   const LOOKS = [
     { id: 'original', e: '⚪', name: 'Original', p: { exp: 1, con: 1, sat: 1, temp: 0, tint: 0, fade: 0, split: 0, bw: 0, sh: N, hi: N } },
     { id: 'blockbuster', e: '🌊', name: 'Blockbuster', p: { exp: 1.02, con: 1.14, sat: 1.06, temp: 0.08, tint: 0, fade: 0.03, split: 0.6, bw: 0, sh: [0.22, 0.5, 0.62], hi: [0.78, 0.56, 0.38] } },
+    { id: 'alley', e: '🐈‍⬛', name: 'Alley', p: { exp: 0.9, con: 1.2, sat: 0.85, temp: 0.12, tint: -0.1, fade: -0.04, split: 0.75, bw: 0, sh: [0.2, 0.5, 0.5], hi: [0.86, 0.6, 0.3], gamma: 1.35, vig: 0.3 } },
+    { id: 'neon', e: '🌃', name: 'Neon Night', p: { exp: 0.92, con: 1.18, sat: 1.15, temp: -0.3, tint: 0.2, fade: -0.03, split: 0.7, bw: 0, sh: [0.3, 0.34, 0.72], hi: [0.86, 0.45, 0.72], gamma: 1.3, vig: 0.25 } },
     { id: 'kodak', e: '🎞️', name: 'Kodak 2383', p: { exp: 1.0, con: 1.08, sat: 0.92, temp: 0.35, tint: 0.1, fade: 0.06, split: 0.35, bw: 0, sh: [0.44, 0.46, 0.6], hi: [0.7, 0.56, 0.42] } },
     { id: 'golden', e: '🌅', name: 'Golden Hour', p: { exp: 1.04, con: 1.05, sat: 1.12, temp: 0.7, tint: 0.15, fade: 0.04, split: 0.35, bw: 0, sh: [0.56, 0.44, 0.46], hi: [0.82, 0.6, 0.34] } },
     { id: 'noir', e: '🖤', name: 'Noir', p: { exp: 1.0, con: 1.38, sat: 0, temp: 0, tint: 0, fade: 0.03, split: 0, bw: 1, sh: N, hi: N } },
@@ -24,13 +26,13 @@
 
   /* ---------------- Settings ---------------- */
   const DEFAULTS = {
-    mode: 'video', facing: 'environment', deviceId: null, res: 'auto', fps: 24, bars: 2.39,
-    look: 'blockbuster', grain: 0.3, vignette: 0.35, bitrate: 'high', codec: 'h264',
-    grid: true, mic: true, mirror: true, timer: 0,
+    mode: 'video', facing: 'environment', deviceId: null, res: 'auto', fps: 'auto', bars: 2.39,
+    look: 'blockbuster', grain: 0.3, vignette: 0.35, bitrate: 'max', codec: 'h264',
+    grid: true, mic: true, mirror: true, timer: 0, fill: true,
   };
-  const state = Object.assign({}, DEFAULTS, safeJSON(localStorage.getItem('shovara.settings')));
+  const state = Object.assign({}, DEFAULTS, safeJSON(localStorage.getItem('shovara.settings.v2')));
   state.deviceId = null; // device ids can change between sessions
-  function save() { localStorage.setItem('shovara.settings', JSON.stringify(state)); }
+  function save() { localStorage.setItem('shovara.settings.v2', JSON.stringify(state)); }
   function safeJSON(s) { try { return JSON.parse(s) || {}; } catch { return {}; } }
 
   /* ---------------- DOM ---------------- */
@@ -55,7 +57,7 @@
     void main(){ v = vec2(p.x*.5+.5, 1.-(p.y*.5+.5)); gl_Position = vec4(p,0.,1.); }`;
   const FS = `precision highp float;
     varying vec2 v; uniform sampler2D t;
-    uniform vec2 res, scale; uniform float mirror, exposure, contrast, sat, temp, tint, fade, split, bw, vig, grain, time, bars;
+    uniform vec2 res, scale; uniform float gamma, mirror, exposure, contrast, sat, temp, tint, fade, split, bw, vig, grain, time, bars;
     uniform vec3 shCol, hiCol;
     float rnd(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233))) * 43758.5453); }
     void main(){
@@ -67,7 +69,7 @@
       }
       vec2 tc = (uv - .5) * scale + .5;
       if (mirror > .5) tc.x = 1. - tc.x;
-      vec3 c = texture2D(t, tc).rgb * exposure;
+      vec3 c = pow(texture2D(t, tc).rgb, vec3(gamma)) * exposure;
       c.r *= 1. + temp * .08; c.b *= 1. - temp * .08; c.g *= 1. - tint * .05;
       float l = dot(c, vec3(.2126,.7152,.0722));
       c = mix(vec3(l), c, sat);
@@ -105,8 +107,20 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    ['t', 'res', 'scale', 'mirror', 'exposure', 'contrast', 'sat', 'temp', 'tint', 'fade', 'split', 'bw', 'vig', 'grain', 'time', 'bars', 'shCol', 'hiCol']
+    ['t', 'res', 'scale', 'gamma', 'mirror', 'exposure', 'contrast', 'sat', 'temp', 'tint', 'fade', 'split', 'bw', 'vig', 'grain', 'time', 'bars', 'shCol', 'hiCol']
       .forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
+  }
+
+  // Frame rate: 'auto' = the highest the camera exposes to the browser (up to 120)
+  function requestFps() {
+    if (state.mode !== 'video') return 30;
+    if (state.fps !== 'auto') return state.fps;
+    const m = maxSpec[state.facing];
+    return Math.min(120, m ? m.fps : 60);
+  }
+  function effFps() {
+    if (state.fps !== 'auto') return state.fps;
+    return Math.round(camSettings.frameRate || requestFps());
   }
 
   function currentLook() { return LOOKS.find((l) => l.id === state.look) || LOOKS[0]; }
@@ -131,9 +145,10 @@
     gl.uniform1f(U.temp, p.temp); gl.uniform1f(U.tint, p.tint); gl.uniform1f(U.fade, p.fade);
     gl.uniform1f(U.split, p.split); gl.uniform1f(U.bw, p.bw);
     gl.uniform3fv(U.shCol, p.sh); gl.uniform3fv(U.hiCol, p.hi);
-    gl.uniform1f(U.vig, state.vignette); gl.uniform1f(U.grain, state.grain);
+    gl.uniform1f(U.gamma, p.gamma || 1);
+    gl.uniform1f(U.vig, Math.min(1, state.vignette + (p.vig || 0))); gl.uniform1f(U.grain, state.grain);
     gl.uniform1f(U.time, performance.now() / 1000);
-    gl.uniform1f(U.bars, state.bars || 0);
+    gl.uniform1f(U.bars, W >= H ? (state.bars || 0) : 0); // bars only in landscape
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     return true;
   }
@@ -146,7 +161,7 @@
     let next = 0;
     const tick = (now) => {
       if (token !== loopToken) return;
-      const fps = Math.max(state.mode === 'video' ? state.fps : 30, Math.min(60, camSettings.frameRate || 30));
+      const fps = Math.min(120, Math.max(30, state.mode === 'video' ? effFps() : 30, Math.min(60, camSettings.frameRate || 30)));
       const interval = 1000 / fps;
       if (now >= next - 2) {
         render();
@@ -161,7 +176,8 @@
     const box = $('#frameBox');
     const cw = innerWidth, ch = innerHeight, a = canvas.width / canvas.height || 9 / 16;
     let w = cw, h = cw / a;
-    if (h > ch) { h = ch; w = ch * a; }
+    if (state.fill ? h < ch : h > ch) { h = ch; w = ch * a; }
+    body.classList.toggle('fill', state.fill);
     Object.assign(box.style, { width: w + 'px', height: h + 'px', left: (cw - w) / 2 + 'px', top: (ch - h) / 2 + 'px' });
   }
   addEventListener('resize', layoutFrame);
@@ -192,16 +208,16 @@
 
   function stopStream(s) { s && s.getTracks().forEach((t) => t.stop()); }
 
-  async function openCamera() {
+  async function openCamera(retried) {
     stopStream(camStream); camStream = null;
     const [w, h] = targetDims();
-    const v = { width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: state.mode === 'video' ? state.fps : 30 } };
+    const v = { width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: requestFps() } };
     if (state.deviceId) v.deviceId = { exact: state.deviceId };
     else v.facingMode = { ideal: state.facing };
     try {
       camStream = await navigator.mediaDevices.getUserMedia({ video: v, audio: false });
     } catch (e) {
-      if (state.deviceId) { state.deviceId = null; return openCamera(); }
+      if (state.deviceId) { state.deviceId = null; return openCamera(retried); }
       // relax constraints
       camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.facing }, audio: false });
     }
@@ -219,6 +235,10 @@
     } else if (!maxSpec[state.facing]) {
       const L = Math.max(camSettings.width || 1920, camSettings.height || 1080);
       maxSpec[state.facing] = { long: L, short: Math.round(L * 9 / 16), photoLong: L, photoShort: Math.round(L * 3 / 4), fps: Math.round(camSettings.frameRate || 30) };
+    }
+    // Auto Max fps: first open didn't know the hardware max yet; reopen once at the real maximum
+    if (!retried && state.mode === 'video' && state.fps === 'auto' && requestFps() > (v.frameRate.ideal || 0)) {
+      return openCamera(true);
     }
     video.srcObject = camStream;
     await video.play().catch(() => {});
@@ -264,7 +284,7 @@
    * Recording (video)
    * ===================================================== */
   function isNativePipeline() {
-    return state.look === 'original' && !state.bars && !state.grain && !state.vignette && !isMirrored();
+    return state.look === 'original' && !(state.bars && canvas.width >= canvas.height) && !state.grain && !state.vignette && !isMirrored();
   }
 
   function codecSupport() {
@@ -301,17 +321,17 @@
     if (!window.MediaRecorder) return toast('❌ Recording not supported in this browser');
     await openMic();
     const native = isNativePipeline();
-    const vTracks = native ? camStream.getVideoTracks() : canvas.captureStream(state.fps).getVideoTracks();
+    const vTracks = native ? camStream.getVideoTracks() : canvas.captureStream(effFps()).getVideoTracks();
     const aTracks = state.mic && audioStream ? audioStream.getAudioTracks().filter((t) => t.readyState === 'live') : [];
     const stream = new MediaStream([...vTracks, ...aTracks]);
     const [w, h] = outDims();
     const mime = pickMime(aTracks.length > 0);
-    const opts = { videoBitsPerSecond: bitrateFor(w, h, state.fps), audioBitsPerSecond: 192000 };
+    const opts = { videoBitsPerSecond: bitrateFor(w, h, effFps()), audioBitsPerSecond: 192000 };
     if (mime) opts.mimeType = mime;
     try { recorder = new MediaRecorder(stream, opts); }
     catch { recorder = new MediaRecorder(stream); }
     chunks = [];
-    recInfo = { w, h, fps: state.fps, native, mime: recorder.mimeType || mime, look: currentLook(), bitrate: opts.videoBitsPerSecond };
+    recInfo = { w, h, fps: effFps(), native, mime: recorder.mimeType || mime, look: currentLook(), bitrate: opts.videoBitsPerSecond };
     recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
     recorder.onstop = onRecordingStop;
     recorder.onerror = (e) => { toast('⚠️ Recorder error: ' + (e.error && e.error.message || 'unknown')); };
@@ -563,9 +583,8 @@
     if (state.mode === 'photo') {
       $('#specChip').innerHTML = `<b>${photoMP(w, h)}</b> · ${currentLook().e}`;
     } else {
-      const fps = Math.round(camSettings.frameRate || state.fps);
       const mime = pickMime(state.mic);
-      $('#specChip').innerHTML = `<b>${tierName(w, h)}</b> · ${Math.min(fps, state.fps)} · ${codecLabel(mime)}${isNativePipeline() ? ' · ⚡' : ''}`;
+      $('#specChip').innerHTML = `<b>${tierName(w, h)}</b> · ${effFps()} fps · ${codecLabel(mime)}${isNativePipeline() ? ' · ⚡' : ''}`;
     }
   }
 
@@ -631,7 +650,7 @@
       ['📷', `${lensLabel}`],
       ['🏆', `Hardware max: <b>${m.long >= 3800 ? '4K' : tierName(m.long, m.short || 0)}</b> (${m.long}px) · up to <b>${m.fps} fps</b>`],
       state.mode === 'video'
-        ? ['🎥', `Recording: <b>${w}×${h}</b> @ <b>${state.fps} fps</b> · ${codecLabel(mime)} · ${(bitrateFor(w, h, state.fps) / 1e6).toFixed(0)} Mbps`]
+        ? ['🎥', `Recording: <b>${w}×${h}</b> @ <b>${effFps()} fps</b>${state.fps === 'auto' ? ' (auto max)' : ''} · ${codecLabel(mime)} · ${(bitrateFor(w, h, effFps()) / 1e6).toFixed(0)} Mbps`]
         : ['📸', `Photo: <b>${w}×${h}</b> · ${photoMP(w, h)} · JPEG 95%`],
       ['⚙️', state.mode === 'video' ? (isNativePipeline() ? '<b>⚡ Native</b> — straight from the camera sensor' : '<b>🎨 Graded</b> — GPU film engine baked in') : '<b>🎨 GPU film engine</b> baked into the photo'],
     ];
@@ -654,7 +673,7 @@
       ], state.res === '4k' ? 'auto' : state.res, (v) => { state.res = v; save(); reopen(); });
     }
 
-    seg($('#segFps'), [24, 25, 30, 60].map((f) => ({ v: f, label: f === 24 ? '24 🎬' : String(f), disabled: f > m.fps })), state.fps,
+    seg($('#segFps'), [{ v: 'auto', label: '✨ Auto Max' }, ...[24, 30, 60, 120].map((f) => ({ v: f, label: f === 24 ? '24 🎬' : String(f), disabled: f > m.fps }))], state.fps,
       (v) => { state.fps = v; save(); reopen(); });
 
     seg($('#segBitrate'), [{ v: 'standard', label: 'Standard' }, { v: 'high', label: 'High' }, { v: 'max', label: '🔥 Max' }], state.bitrate,
@@ -684,6 +703,8 @@
 
     $('#rangeGrain').value = state.grain; $('#grainVal').textContent = Math.round(state.grain * 100) + '%';
     $('#rangeVig').value = state.vignette; $('#vigVal').textContent = Math.round(state.vignette * 100) + '%';
+    $('#togFill').checked = state.fill;
+    $('#barsHint').hidden = !(state.bars && canvas.height > canvas.width);
     $('#togGrid').checked = state.grid; $('#togMic').checked = state.mic; $('#togMirror').checked = state.mirror;
     $('#grid').classList.toggle('on', state.grid);
     $$('[data-video-only]').forEach((el) => (el.hidden = state.mode !== 'video'));
@@ -749,6 +770,7 @@
   $('#rangeGrain').oninput = (e) => { state.grain = +e.target.value; $('#grainVal').textContent = Math.round(state.grain * 100) + '%'; save(); updateChip(); };
   $('#rangeVig').oninput = (e) => { state.vignette = +e.target.value; $('#vigVal').textContent = Math.round(state.vignette * 100) + '%'; save(); updateChip(); };
   $('#rangeGrain').onchange = $('#rangeVig').onchange = () => buildSettings();
+  $('#togFill').onchange = (e) => { state.fill = e.target.checked; save(); layoutFrame(); };
   $('#togGrid').onchange = (e) => { state.grid = e.target.checked; save(); $('#grid').classList.toggle('on', state.grid); };
   $('#togMic').onchange = async (e) => {
     state.mic = e.target.checked; save();
@@ -769,6 +791,20 @@
   /* =====================================================
    * Boot
    * ===================================================== */
+  function enterFullscreen() {
+    const el = document.documentElement;
+    const fs = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (fs && !document.fullscreenElement && !document.webkitFullscreenElement) {
+      try { const r = fs.call(el, { navigationUI: 'hide' }); r && r.catch && r.catch(() => {}); } catch {}
+    }
+  }
+  const canFullscreen = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && !/iPhone|iPod/.test(navigator.userAgent);
+  const isStandalone = window.navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  const updateFsBtn = () => { $('#btnFull').hidden = !canFullscreen || isStandalone || !!(document.fullscreenElement || document.webkitFullscreenElement); };
+  $('#btnFull').onclick = enterFullscreen;
+  document.addEventListener('fullscreenchange', updateFsBtn); document.addEventListener('webkitfullscreenchange', updateFsBtn);
+  updateFsBtn();
+
   function preflight() {
     const err = $('#introErr');
     if (!window.isSecureContext) {
@@ -787,6 +823,7 @@
 
   $('#btnStart').onclick = async () => {
     if (!preflight()) return;
+    enterFullscreen();
     const btn = $('#btnStart'); btn.disabled = true; btn.textContent = 'Starting…';
     $('#introErr').textContent = '';
     try {
@@ -805,7 +842,9 @@
     }
   };
 
-  if (window.navigator.standalone || matchMedia('(display-mode: standalone)').matches) $('#introHint').hidden = true;
+  if (isStandalone) $('#introHint').hidden = true;
+  else if (/iPhone|iPod/.test(navigator.userAgent)) $('#introHint').innerHTML = '📲 <b>Full screen, no address bar:</b> tap Share <b>⬆️</b> → <b>Add to Home Screen</b>, then open Shovara from its icon.';
+  else if (canFullscreen) $('#introHint').innerHTML = '⛶ Shovara goes full screen when the camera starts.';
   buildLooks();
   setMode(state.mode);
   preflight();

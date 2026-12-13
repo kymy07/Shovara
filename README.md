@@ -14,15 +14,16 @@ The interface follows the Apple Camera app: a full-bleed black viewfinder, frost
 
 - **Auto-tuned to the device:** after permission is granted, Shovara reads the camera's capabilities through `getCapabilities()` (maximum width, height and frame rate) and opens the stream at the best tier available: 4K, 1080p or 720p. A spec card in Settings shows the detected device, lens, hardware maximum, active recording format and bitrate.
 - **Photo and Video modes:** a PHOTO / VIDEO switch above the shutter, as in the Camera app. Photos use the camera's largest frame (up to 12 MP on recent iPhones) and are saved as 95% JPEG. They have an optional 3 s or 10 s self-timer.
-- **Film looks:** nine looks in a scrolling glass strip: ⚪ Original, 🌊 Blockbuster (teal and orange), 🎞️ Kodak 2383, 🌅 Golden Hour, 🖤 Noir, 🌙 Midnight, 🍃 Eterna, 🌸 Dreamy and 🏜️ Dune. Each look is a set of exposure, contrast, saturation, white balance, faded blacks and split-toning values, applied by a WebGL fragment shader.
-- **Cinema tools:** letterbox bars at 1.85, 2.00, 2.39 or 2.76:1, adjustable film grain and vignette, and a rule-of-thirds grid. All of them are baked into the saved file.
+- **Film looks:** eleven looks in a scrolling glass strip: ⚪ Original, 🌊 Blockbuster (teal and orange), 🐈‍⬛ Alley (dark backstreet: crushed shadows, teal-green shade, amber street-lamp highlights), 🌃 Neon Night (deep blue shadows and magenta neon), 🎞️ Kodak 2383, 🌅 Golden Hour, 🖤 Noir, 🌙 Midnight, 🍃 Eterna, 🌸 Dreamy and 🏜️ Dune. Each look is a set of exposure, contrast, saturation, white balance, faded or crushed blacks, midtone gamma, extra vignette and split-toning values, applied by a WebGL fragment shader.
+- **Full screen:** the viewfinder fills the phone screen by default (the Full-screen viewfinder switch toggles fit and fill). Android Chrome and iPad enter full screen when the camera starts; on iPhone, Safari keeps its address bar unless Shovara is opened from the Home Screen, and the intro shows how.
+- **Cinema tools:** letterbox bars at 1.85, 2.00, 2.39 or 2.76:1 (applied when the frame is landscape, so portrait video stays full frame), adjustable film grain and vignette, and a rule-of-thirds grid. All of them are baked into the saved file.
 - **Two recording pipelines:**
   - **🎨 Graded:** the GPU renders each camera frame with the look, and `canvas.captureStream()` feeds MediaRecorder.
   - **⚡ Native:** with ⚪ Original selected and bars, grain and vignette off, the camera stream goes straight to MediaRecorder. This gives the highest quality.
 
   The top chip shows the active pipeline.
 - **Codec and bitrate:** H.264 MP4 by default, for compatibility with Photos. HEVC is offered when the browser supports it, with WebM as a fallback elsewhere. The bitrate is calculated from resolution × frame rate. Standard, High and 🔥 Max presets are available; Max at 4K30 is about 55 Mbps.
-- **Frame rate:** 24 🎬 (the default, for a film look), 25, 30 or 60. Options above the hardware maximum are disabled.
+- **Best settings by default:** a phone needs no setup. Resolution, frame rate and bitrate all start on Auto Max: the highest resolution the camera exposes, the highest frame rate it reports (up to 120 fps where the browser offers it; Safari often stops at 60 even on phones whose Camera app shoots 4K120) and the 🔥 Max bitrate. Settings can still fix the frame rate at 24 🎬, 30, 60 or 120; options above the hardware maximum are disabled.
 - **Lenses and zoom:** on iPhones that list several back cameras (Ultra Wide, Wide, Telephoto, Dual or Triple), a lens picker appears in Settings. Zoom buttons and pinch-to-zoom appear when the camera supports the `zoom` constraint. A 🔦 torch button appears when the camera supports the `torch` constraint.
 - **Clean audio:** the microphone opens with echo cancellation, noise suppression and auto-gain turned off, in stereo at 48 kHz where the device allows. Audio is recorded at 192 kbps.
 - **Save to Photos:** the review sheet uses the Web Share API with the file attached. On iPhone this opens the share sheet, where **Save Video** or **Save Image** puts the file in Photos. Where file sharing is unavailable, the file downloads instead.
@@ -70,13 +71,15 @@ Open <http://localhost:8000/> on the computer. To test on a phone, use the deplo
 | `con` | Contrast around mid-grey |
 | `sat` | Saturation (0 is monochrome) |
 | `temp` / `tint` | White balance: warm/cool and magenta/green |
-| `fade` | Lifted blacks, for a matte film finish |
+| `fade` | Lifted blacks for a matte finish; negative values crush shadows |
+| `gamma` | Optional midtone gamma; above 1 darkens midtones while keeping bright lights |
+| `vig` | Optional extra vignette added to the user's setting |
 | `split`, `sh`, `hi` | Split-toning strength, shadow colour and highlight colour (RGB, 0.5 is neutral) |
 | `bw` | 1 for black and white |
 
 **Film engine:** the `FS` fragment shader in `app.js` applies the look, letterbox, vignette and grain in one pass. The shader uniforms are set in `render()`.
 
-**Defaults:** the `DEFAULTS` object in `app.js` sets the starting mode, look, frame rate, bars, grain, vignette, bitrate and toggles. The user's choices are saved in `localStorage` under `shovara.settings`.
+**Defaults:** the `DEFAULTS` object in `app.js` sets the starting mode, look, frame rate, bars, grain, vignette, bitrate and toggles. The user's choices are saved in `localStorage` under `shovara.settings.v2`; changing the key resets everyone to the new defaults.
 
 **Theme:** CSS custom properties at the top of `styles.css` control the accent colours, glass opacity and the animation easing curve.
 
