@@ -387,6 +387,21 @@ svg { display: block; }
 
 .toast { font-size: 15px; font-weight: 600; letter-spacing: -0.2px; padding: 11px 20px; border-radius: 22px; }
 
+/* Quick save pill */
+.quick-save {
+  position: fixed; left: 50%; bottom: calc(var(--sab) + 300px); z-index: 6; display: flex; gap: 8px;
+  transform: translate(-50%, 12px); opacity: 0; visibility: hidden; transition: all .3s var(--ease);
+}
+.quick-save.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.quick-save button {
+  display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 18px 0 14px; border-radius: 22px;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.2px; white-space: nowrap;
+}
+.quick-save button:active { opacity: .7; }
+.quick-save svg { width: 20px; height: 20px; }
+body.recording .quick-save { opacity: 0; visibility: hidden; }
+#btnSaveAll { margin-bottom: 14px; }
+
 /* ===== Landscape phone ===== */
 @media (orientation: landscape) and (max-height: 540px) {
   .controls {
@@ -397,6 +412,7 @@ svg { display: block; }
   .modes { left: auto; right: calc(var(--sar) + 130px); bottom: 50%; transform: translateY(50%); flex-direction: column; gap: 14px; }
   .looks { right: calc(var(--sar) + 220px); bottom: calc(var(--sab) + 12px); }
   .zoom-row { bottom: calc(var(--sab) + 60px); left: calc(50% - 60px); }
+  .quick-save { bottom: calc(var(--sab) + 116px); left: calc(50% - 60px); }
   .topbar { padding-right: calc(var(--sar) + 134px); }
   .sheet { max-height: 94vh; max-height: 94dvh; }
 }

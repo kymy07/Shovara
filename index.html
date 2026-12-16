@@ -40,6 +40,12 @@
   <!-- Zoom -->
   <div class="zoom-row glass" id="zoomRow" hidden></div>
 
+  <!-- Quick save, shown after each shot -->
+  <div class="quick-save" id="quickSave">
+    <button class="glass-strong" id="btnQuickSave"><span data-icon="save"></span>Save</button>
+    <button class="glass-strong" id="btnQuickAll" hidden><span data-icon="photo"></span><span id="quickAllLabel"></span></button>
+  </div>
+
   <!-- Looks -->
   <div class="looks" id="looks"></div>
 
@@ -65,7 +71,7 @@
       <p class="sub">A cinematic camera that runs in your browser.</p>
       <ul class="features">
         <li><span class="f-ic" style="color:var(--yellow)" data-icon="sparkles"></span><div><b>Automatic Best Quality</b><span>Reads your camera and records at the highest resolution and frame rate it offers.</span></div></li>
-        <li><span class="f-ic" style="color:var(--pink)" data-icon="filters"></span><div><b>Film Looks</b><span>Eleven cinematic grades, rendered live on the GPU.</span></div></li>
+        <li><span class="f-ic" style="color:var(--pink)" data-icon="filters"></span><div><b>Film Looks</b><span>36 looks, from cinema to vintage and mono, rendered live on the GPU.</span></div></li>
         <li><span class="f-ic" style="color:var(--indigo)" data-icon="widescreen"></span><div><b>Cinema Bars and Grain</b><span>Widescreen framing, film grain and vignette, baked into every shot.</span></div></li>
         <li><span class="f-ic" style="color:var(--green)" data-icon="save"></span><div><b>Save to Photos</b><span>Send photos and videos straight to your library.</span></div></li>
       </ul>
@@ -108,6 +114,7 @@
       <div class="group-title">General</div>
       <div class="group">
         <div class="row"><label>Full-Screen Viewfinder</label><label class="switch"><input type="checkbox" id="togFill" /><span></span></label></div>
+        <div class="row" id="rowAutoSave" hidden><label>Save Automatically</label><label class="switch"><input type="checkbox" id="togAutoSave" /><span></span></label></div>
         <div class="row"><label>Grid</label><label class="switch"><input type="checkbox" id="togGrid" /><span></span></label></div>
         <div class="row" data-video-only><label>Record Sound</label><label class="switch"><input type="checkbox" id="togMic" /><span></span></label></div>
         <div class="row"><label>Mirror Front Camera</label><label class="switch"><input type="checkbox" id="togMirror" /><span></span></label></div>
@@ -142,8 +149,9 @@
       <button class="done" data-close>Done</button>
     </div>
     <div class="sheet-body">
+      <button class="btn-primary with-icon" id="btnSaveAll" hidden><span data-icon="save"></span><span id="saveAllLabel"></span></button>
       <div class="gallery-grid" id="galleryGrid"></div>
-      <p class="hint">Shots stay in this tab only. Save the ones you want to keep before closing.</p>
+      <p class="hint">Unsaved shots stay in this browser until you save or delete them, but the browser can clear them if storage runs low. Saved shots leave this list after a day.</p>
     </div>
   </section>
 

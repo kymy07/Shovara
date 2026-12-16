@@ -22,6 +22,31 @@
     { id: 'eterna', name: 'Eterna', p: { exp: 1.0, con: 0.92, sat: 0.76, temp: -0.05, tint: -0.2, fade: 0.08, split: 0.3, bw: 0, sh: [0.4, 0.56, 0.5], hi: [0.62, 0.6, 0.5] } },
     { id: 'dreamy', name: 'Dreamy', p: { exp: 1.06, con: 0.86, sat: 0.9, temp: 0.2, tint: 0.25, fade: 0.12, split: 0.3, bw: 0, sh: [0.55, 0.45, 0.6], hi: [0.7, 0.6, 0.62] } },
     { id: 'desert', name: 'Dune', p: { exp: 1.02, con: 1.1, sat: 0.85, temp: 0.55, tint: 0.05, fade: 0.05, split: 0.45, bw: 0, sh: [0.5, 0.44, 0.38], hi: [0.78, 0.62, 0.42] } },
+    { id: 'vivid', name: 'Vivid', p: { exp: 1.03, con: 1.12, sat: 1.35, temp: 0, tint: 0, fade: 0, split: 0, bw: 0, sh: N, hi: N, gamma: 1, vig: 0 } },
+    { id: 'vividwarm', name: 'Vivid Warm', p: { exp: 1.03, con: 1.12, sat: 1.3, temp: 0.6, tint: 0.05, fade: 0, split: 0.2, bw: 0, sh: [0.52, 0.48, 0.46], hi: [0.66, 0.56, 0.42], gamma: 1, vig: 0 } },
+    { id: 'vividcool', name: 'Vivid Cool', p: { exp: 1.03, con: 1.12, sat: 1.28, temp: -0.6, tint: 0, fade: 0, split: 0.2, bw: 0, sh: [0.42, 0.5, 0.62], hi: [0.48, 0.54, 0.62], gamma: 1, vig: 0 } },
+    { id: 'dramatic', name: 'Dramatic', p: { exp: 0.97, con: 1.32, sat: 0.82, temp: 0, tint: 0, fade: -0.02, split: 0.15, bw: 0, sh: [0.44, 0.5, 0.56], hi: [0.56, 0.52, 0.48], gamma: 1.1, vig: 0.15 } },
+    { id: 'clean', name: 'Clean', p: { exp: 1.1, con: 0.98, sat: 1.04, temp: -0.05, tint: 0.05, fade: 0.02, split: 0, bw: 0, sh: N, hi: N, gamma: 0.85, vig: 0 } },
+    { id: 'seoul', name: 'Seoul', p: { exp: 1.08, con: 0.92, sat: 0.92, temp: -0.15, tint: 0.2, fade: 0.06, split: 0.25, bw: 0, sh: [0.5, 0.5, 0.6], hi: [0.6, 0.55, 0.58], gamma: 0.88, vig: 0 } },
+    { id: 'tokyo', name: 'Tokyo', p: { exp: 1.02, con: 1.04, sat: 0.9, temp: -0.35, tint: -0.1, fade: 0.05, split: 0.4, bw: 0, sh: [0.38, 0.52, 0.64], hi: [0.52, 0.58, 0.58], gamma: 1, vig: 0 } },
+    { id: 'peach', name: 'Peach', p: { exp: 1.06, con: 0.94, sat: 1, temp: 0.35, tint: 0.2, fade: 0.05, split: 0.35, bw: 0, sh: [0.58, 0.46, 0.48], hi: [0.72, 0.56, 0.48], gamma: 0.9, vig: 0 } },
+    { id: 'cream', name: 'Cream', p: { exp: 1.06, con: 0.9, sat: 0.8, temp: 0.35, tint: 0, fade: 0.08, split: 0.3, bw: 0, sh: [0.54, 0.5, 0.44], hi: [0.66, 0.6, 0.48], gamma: 0.9, vig: 0 } },
+    { id: 'cafe', name: 'Cafe', p: { exp: 0.98, con: 1.02, sat: 0.75, temp: 0.5, tint: 0.05, fade: 0.05, split: 0.45, bw: 0, sh: [0.56, 0.46, 0.38], hi: [0.68, 0.56, 0.42], gamma: 1.08, vig: 0.1 } },
+    { id: 'pastel', name: 'Pastel', p: { exp: 1.1, con: 0.8, sat: 0.85, temp: 0, tint: 0.15, fade: 0.12, split: 0.3, bw: 0, sh: [0.56, 0.5, 0.62], hi: [0.62, 0.56, 0.6], gamma: 0.88, vig: 0 } },
+    { id: 'vintage', name: 'Vintage', p: { exp: 1, con: 0.92, sat: 0.75, temp: 0.5, tint: -0.05, fade: 0.1, split: 0.45, bw: 0, sh: [0.46, 0.52, 0.46], hi: [0.74, 0.62, 0.4], gamma: 1, vig: 0.15 } },
+    { id: 'retro70', name: 'Retro 70s', p: { exp: 1.02, con: 1, sat: 0.9, temp: 0.8, tint: 0.1, fade: 0.09, split: 0.5, bw: 0, sh: [0.58, 0.46, 0.36], hi: [0.8, 0.6, 0.34], gamma: 1, vig: 0.15 } },
+    { id: 'instant', name: 'Instant', p: { exp: 1.06, con: 0.9, sat: 0.85, temp: 0.15, tint: -0.1, fade: 0.12, split: 0.4, bw: 0, sh: [0.42, 0.52, 0.6], hi: [0.68, 0.62, 0.48], gamma: 0.95, vig: 0.1 } },
+    { id: 'disposable', name: 'Disposable', p: { exp: 1.08, con: 1.18, sat: 1.15, temp: 0.3, tint: -0.1, fade: 0.04, split: 0.35, bw: 0, sh: [0.42, 0.54, 0.48], hi: [0.68, 0.58, 0.42], gamma: 1, vig: 0.2 } },
+    { id: 'vhs', name: 'VHS', p: { exp: 1.02, con: 0.9, sat: 1.2, temp: -0.1, tint: 0.25, fade: 0.1, split: 0.4, bw: 0, sh: [0.5, 0.42, 0.66], hi: [0.6, 0.56, 0.5], gamma: 1, vig: 0.1 } },
+    { id: 'y2k', name: 'Y2K', p: { exp: 1.12, con: 1.12, sat: 1.1, temp: -0.4, tint: 0.15, fade: 0.03, split: 0.35, bw: 0, sh: [0.42, 0.48, 0.68], hi: [0.56, 0.56, 0.64], gamma: 0.92, vig: 0 } },
+    { id: 'sunset', name: 'Sunset', p: { exp: 1, con: 1.1, sat: 1.2, temp: 0.7, tint: 0.25, fade: 0.02, split: 0.55, bw: 0, sh: [0.56, 0.36, 0.6], hi: [0.88, 0.58, 0.34], gamma: 1.05, vig: 0.1 } },
+    { id: 'ocean', name: 'Ocean', p: { exp: 1, con: 1.08, sat: 1.1, temp: -0.5, tint: -0.15, fade: 0.02, split: 0.5, bw: 0, sh: [0.28, 0.5, 0.66], hi: [0.5, 0.6, 0.62], gamma: 1, vig: 0 } },
+    { id: 'forest', name: 'Forest', p: { exp: 0.95, con: 1.1, sat: 0.8, temp: 0.05, tint: -0.25, fade: 0.03, split: 0.5, bw: 0, sh: [0.36, 0.54, 0.42], hi: [0.6, 0.58, 0.44], gamma: 1.15, vig: 0.15 } },
+    { id: 'autumn', name: 'Autumn', p: { exp: 1, con: 1.1, sat: 1.05, temp: 0.6, tint: 0.05, fade: 0.02, split: 0.5, bw: 0, sh: [0.54, 0.44, 0.38], hi: [0.82, 0.56, 0.3], gamma: 1.05, vig: 0.1 } },
+    { id: 'cyber', name: 'Cyber', p: { exp: 0.95, con: 1.22, sat: 1.25, temp: -0.4, tint: 0.15, fade: -0.03, split: 0.8, bw: 0, sh: [0.2, 0.46, 0.76], hi: [0.9, 0.42, 0.66], gamma: 1.2, vig: 0.2 } },
+    { id: 'bleach', name: 'Bleach Bypass', p: { exp: 1.02, con: 1.35, sat: 0.45, temp: -0.05, tint: 0, fade: 0, split: 0.15, bw: 0, sh: [0.46, 0.5, 0.54], hi: [0.54, 0.53, 0.5], gamma: 1.05, vig: 0.1 } },
+    { id: 'mono', name: 'Mono', p: { exp: 1.02, con: 1.06, sat: 0, temp: 0, tint: 0, fade: 0.02, split: 0, bw: 1, sh: N, hi: N, gamma: 1, vig: 0 } },
+    { id: 'sepia', name: 'Sepia', p: { exp: 1.02, con: 1, sat: 0, temp: 0, tint: 0, fade: 0.06, split: 0.6, bw: 1, sh: [0.6, 0.48, 0.36], hi: [0.7, 0.56, 0.36], gamma: 1, vig: 0.1 } },
   ];
 
 
@@ -52,7 +77,9 @@
   // Swatch gradient for a look (highlight tint -> shadow tint)
   function swatch(l) {
     const p = l.p, to = (c, base, k) => c.map((v) => Math.round(Math.max(0, Math.min(255, base + (v - 0.5) * k)))).join(',');
-    if (p.bw) return 'linear-gradient(135deg,#e6e6e6,#2a2a2a)';
+    if (p.bw && !p.split) return 'linear-gradient(135deg,#e6e6e6,#2a2a2a)';
+    if (l.id === 'vivid') return 'linear-gradient(135deg,#ff9f0a,#ff375f 50%,#0a84ff)';
+    if (l.id === 'clean') return 'linear-gradient(135deg,#ffffff,#cfe3f5)';
     if (l.id === 'original') return 'linear-gradient(135deg,#f2f2f2,#8e8e93)';
     const dark = Math.round(45 - ((p.gamma || 1) - 1) * 40);
     return `linear-gradient(135deg,rgb(${to(p.hi, 128, 400)}),rgb(${to(p.sh, dark, 300)}))`;
@@ -62,7 +89,7 @@
   const DEFAULTS = {
     mode: 'video', facing: 'environment', deviceId: null, res: 'auto', fps: 'auto', bars: 2.39,
     look: 'blockbuster', grain: 0.3, vignette: 0.35, bitrate: 'max', codec: 'h264',
-    grid: true, mic: true, mirror: true, timer: 0, fill: true,
+    grid: true, mic: true, mirror: true, timer: 0, fill: true, autoSave: true,
   };
   const state = Object.assign({}, DEFAULTS, safeJSON(localStorage.getItem('shovara.settings.v2')));
   state.deviceId = null; // device ids can change between sessions
@@ -464,6 +491,7 @@
     });
   }
 
+  const IS_ANDROID = /Android/.test(navigator.userAgent);
   function stamp() {
     const d = new Date(), p = (n) => String(n).padStart(2, '0');
     return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
@@ -475,8 +503,11 @@
     c.name = `Shovara_${c.kind === 'photo' ? 'IMG' : 'VID'}_${stamp()}.${c.ext}`;
     clips.unshift(c);
     updateThumbButton(true);
-    if (c.kind === 'video') openReview(c);
-    else toast('Photo captured');
+    storeClip(c);
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    if (IS_ANDROID && state.autoSave) downloadClip(c);
+    if (c.kind === 'video') { updateSaveUI(); openReview(c); }
+    else showQuickSave();
   }
 
   function updateThumbButton(pop) {
@@ -508,28 +539,104 @@
     openSheet('#sheetReview');
   }
 
-  async function saveClip(c) {
-    const file = new File([c.blob], c.name, { type: c.type });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+  /* Saving: one share sheet for one or many shots. Browsers never report where the
+   * files went, so "saved" means the share sheet finished or a download started. */
+  const unsaved = () => clips.filter((c) => !c.saved);
+  let sharing = false;
+  async function saveClips(list) {
+    if (!list.length || sharing) return;
+    const files = list.map((c) => new File([c.blob], c.name, { type: c.type }));
+    if (navigator.canShare && navigator.canShare({ files })) {
+      sharing = true;
       try {
-        await navigator.share({ files: [file] });
-        c.saved = true; toast('Saved');
-        return;
+        await navigator.share({ files });
+        markSaved(list); closeSheets(); toast('Done');
       } catch (e) {
-        if (e.name === 'AbortError') return;
-      }
+        if (e.name !== 'AbortError') toast('Couldn’t open the share sheet. Tap Save again.');
+      } finally { sharing = false; }
+      return;
     }
-    downloadClip(c);
+    for (const c of list) {
+      downloadClip(c);
+      await new Promise((r) => setTimeout(r, 400)); // browsers drop downloads fired all at once
+    }
+  }
+  function markSaved(list) {
+    list.forEach((c) => { c.saved = true; c.savedAt = Date.now(); storeClip(c); });
+    updateSaveUI();
   }
   function downloadClip(c) {
     const a = document.createElement('a');
     a.href = c.url; a.download = c.name; document.body.appendChild(a); a.click(); a.remove();
+    markSaved([c]);
     toast('Downloading…');
   }
   function deleteClip(c) {
     const i = clips.indexOf(c); if (i >= 0) clips.splice(i, 1);
     URL.revokeObjectURL(c.url);
-    updateThumbButton(false); renderGallery();
+    dbRun('readwrite', (st) => st.delete(c.id)).catch(() => {});
+    updateThumbButton(false); updateSaveUI();
+  }
+
+  // Quick Save pill on the camera screen, and Save All in the Library
+  function updateSaveUI() {
+    const n = unsaved().length;
+    if (!n) $('#quickSave').classList.remove('on');
+    $('#btnQuickAll').hidden = n < 2;
+    $('#quickAllLabel').textContent = `Save All ${n}`;
+    $('#btnSaveAll').hidden = !n;
+    $('#saveAllLabel').textContent = n === 1 ? 'Save 1 Item' : `Save All ${n} Items`;
+    renderGallery();
+  }
+  function showQuickSave() {
+    updateSaveUI();
+    if (!unsaved().length) return;
+    $('#quickSave').classList.add('on');
+    clearTimeout(showQuickSave._t);
+    showQuickSave._t = setTimeout(() => $('#quickSave').classList.remove('on'), 8000);
+  }
+
+  /* Shots are kept in IndexedDB so closing or reloading the tab doesn't lose them */
+  const KEEP_SAVED_MS = 24 * 3600 * 1000;
+  let dbPromise = null;
+  function openDB() {
+    return dbPromise || (dbPromise = new Promise((resolve, reject) => {
+      const r = indexedDB.open('shovara', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('clips', { keyPath: 'id' });
+      r.onsuccess = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+    }));
+  }
+  async function dbRun(mode, fn) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('clips', mode);
+      const req = fn(tx.objectStore('clips'));
+      tx.oncomplete = () => resolve(req.result);
+      tx.onerror = tx.onabort = () => reject(tx.error);
+    });
+  }
+  function storeClip(c) {
+    const { url, look, ...rec } = c;
+    rec.lookId = look.id;
+    return dbRun('readwrite', (st) => st.put(rec)).catch(() => {
+      if (!c.saved) toast('Couldn’t keep a copy in the browser. Save this shot now.', 4000);
+    });
+  }
+  async function restoreClips() {
+    let list;
+    try { list = await dbRun('readonly', (st) => st.getAll()); } catch { return; }
+    list.sort((a, b) => b.id - a.id).forEach((c) => {
+      if (clips.some((x) => x.id === c.id)) return;
+      if (c.saved && Date.now() - c.savedAt > KEEP_SAVED_MS) {
+        dbRun('readwrite', (st) => st.delete(c.id)).catch(() => {});
+        return;
+      }
+      c.look = LOOKS.find((l) => l.id === c.lookId) || LOOKS[0];
+      c.url = URL.createObjectURL(c.blob);
+      clips.push(c);
+    });
+    updateThumbButton(false); updateSaveUI();
   }
 
   function renderGallery() {
@@ -615,7 +722,7 @@
     const w = camSettings.width || video.videoWidth, h = camSettings.height || video.videoHeight;
     if (!w) return;
     if (state.mode === 'photo') {
-      $('#specChip').innerHTML = `<b>${photoMP(w, h).replace(' MP', '')}</b> MP`;
+      $('#specChip').innerHTML = `<b>${photoMP(w, h).replace(' MP', '')}</b>&nbsp;MP`;
     } else {
       const mime = pickMime(state.mic);
       $('#specChip').innerHTML = `<b>${tierName(w, h)}</b><i></i>${effFps()}<i></i>${codecLabel(mime)}`;
@@ -737,6 +844,7 @@
 
     $('#rangeGrain').value = state.grain; $('#grainVal').textContent = Math.round(state.grain * 100) + '%';
     $('#rangeVig').value = state.vignette; $('#vigVal').textContent = Math.round(state.vignette * 100) + '%';
+    $('#rowAutoSave').hidden = !IS_ANDROID; $('#togAutoSave').checked = state.autoSave;
     $('#togFill').checked = state.fill;
     $('#barsHint').hidden = !(state.bars && canvas.height > canvas.width);
     $('#togGrid').checked = state.grid; $('#togMic').checked = state.mic; $('#togMirror').checked = state.mirror;
@@ -797,13 +905,16 @@
   $('#scrim').onclick = () => closeSheets();
   $$('[data-close]').forEach((b) => (b.onclick = () => closeSheets()));
   $$('#modes button').forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
-  $('#btnSave').onclick = () => reviewing && saveClip(reviewing);
+  $('#btnSave').onclick = () => reviewing && saveClips([reviewing]);
+  $('#btnQuickSave').onclick = () => saveClips(unsaved().slice(0, 1));
+  $('#btnQuickAll').onclick = $('#btnSaveAll').onclick = () => saveClips(unsaved());
   $('#btnDownload').onclick = () => reviewing && downloadClip(reviewing);
   $('#btnDelete').onclick = () => { if (reviewing) { deleteClip(reviewing); reviewing = null; closeSheets(); toast('Deleted'); } };
 
   $('#rangeGrain').oninput = (e) => { state.grain = +e.target.value; $('#grainVal').textContent = Math.round(state.grain * 100) + '%'; save(); updateChip(); };
   $('#rangeVig').oninput = (e) => { state.vignette = +e.target.value; $('#vigVal').textContent = Math.round(state.vignette * 100) + '%'; save(); updateChip(); };
   $('#rangeGrain').onchange = $('#rangeVig').onchange = () => buildSettings();
+  $('#togAutoSave').onchange = (e) => { state.autoSave = e.target.checked; save(); };
   $('#togFill').onchange = (e) => { state.fill = e.target.checked; save(); layoutFrame(); };
   $('#togGrid').onchange = (e) => { state.grid = e.target.checked; save(); $('#grid').classList.toggle('on', state.grid); };
   $('#togMic').onchange = async (e) => {
@@ -865,6 +976,7 @@
       await openCamera();
       if (state.mode === 'video' && state.mic) await openMic();
       $('#intro').classList.add('hide');
+      showQuickSave(); // shots left over from last time
       setTimeout(() => toast(`Tuned to ${tierName(camSettings.width || 0, camSettings.height || 0)} · ${deviceLabel}`), 500);
     } catch (e) {
       console.error(e);
@@ -880,7 +992,9 @@
   else if (/iPhone|iPod/.test(navigator.userAgent)) $('#introHint').innerHTML = 'For full screen without the address bar, tap <b>Share</b>, then <b>Add to Home Screen</b>, and open Shovara from its icon.';
   else if (canFullscreen) $('#introHint').innerHTML = 'Shovara opens full screen when the camera starts.';
   buildLooks();
+  $('.look.on').scrollIntoView({ inline: 'center', block: 'nearest' });
   updateThumbButton(false);
+  restoreClips();
   setMode(state.mode);
   preflight();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
